@@ -2951,6 +2951,19 @@ exports.adminUnitEngineering = functions
   .https.onRequest((req, res) =>
     unitEngineering.adminUnitEngineeringHttp(req, res)
   );
+
+/** Republica snapshot da vitrine (remove vencidos, atualiza dias) — diário 05:00 Brasília. */
+exports.refreshEngineeringVitrineSnapshot = functions
+  .runWith({ timeoutSeconds: 120, memory: '256MB' })
+  .pubsub.schedule('0 5 * * *')
+  .timeZone('America/Sao_Paulo')
+  .onRun(async () => {
+    const db = admin.firestore();
+    const body = await unitEngineering.publishValidEngineeringSnapshot(db);
+    console.log('refreshEngineeringVitrineSnapshot:', body && body.publishedAt);
+    return null;
+  });
+
 exports.registerFcmToken = functions.https.onRequest((req, res) =>
   fcmPush.registerFcmToken(req, res)
 );

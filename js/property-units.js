@@ -448,13 +448,10 @@ function engineeringItemsHtml(propertyId, units) {
         var raw = entry ? entry.value : '';
         var shown = formatPublicEngineeringValue(raw);
         if (!shown) return;
-        var daysLabel = formatEngineeringDaysRemaining(
-            entry && entry.daysLeft != null ? entry.daysLeft : (
-                typeof lookupValidEngineeringDaysLeft === 'function'
-                    ? lookupValidEngineeringDaysLeft(propertyId, u.code)
-                    : null
-            )
-        );
+        var daysLeft = typeof lookupValidEngineeringDaysLeft === 'function'
+            ? lookupValidEngineeringDaysLeft(propertyId, u.code)
+            : (entry && entry.daysLeft != null ? entry.daysLeft : null);
+        var daysLabel = formatEngineeringDaysRemaining(daysLeft);
         var st = String(u.status || '').toLowerCase();
         var reservedTag = st === 'reservado' ? ' <span class="engineering-unit-tag">reservado</span>' : '';
         html += '<div class="engineering-item">' +

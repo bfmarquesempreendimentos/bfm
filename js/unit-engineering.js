@@ -107,7 +107,47 @@
         return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     }
 
-    function lookupValidEntry(propertyId, unitCode) {
+    /** Data de hoje no fuso de Brasília (alinha com o backend da engenharia). */
+    function todayYmdBrazil() {
+        var now = new Date();
+        try {
+            var br = new Date(now.toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
+            function pad(n) { return (n < 10 ? '0' : '') + n; }
+            return br.getFullYear() + '-' + pad(br.getMonth() + 1) + '-' + pad(br.getDate());
+        } catch (e) {
+            function pad2(n) { return (n < 10 ? '0' : '') + n; }
+            return now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+        }
+    }
+
+    function daysBetweenYmd(fromYmd, toYmd) {
+        var a = new Date(fromYmd + 'T12:00:00');
+        var b = new Date(toYmd + 'T12:00:00');
+        if (isNaN(a.getTime()) || isNaN(b.getTime())) return null;
+        return Math.round((b.getTime() - a.getTime()) / 86400000);
+    }
+
+    /** Recalcula dias restantes e oculta laudo vencido (não depende do snapshot congelado). */
+    function liveValidEntry(raw) {
+        if (!raw || raw.value == null || raw.value === '') return null;
+        var exp = String(raw.expiresAt || '').trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(exp)) {
+            var daysLeft = daysBetweenYmd(todayYmdBrazil(), exp);
+            if (daysLeft == null || daysLeft < 0) return null;
+            return { value: raw.value, expiresAt: exp, daysLeft: daysLeft };
+        }
+        if (raw.daysLeft != null && isFinite(raw.daysLeft)) {
+            if (raw.daysLeft < 0) return null;
+            return {
+                value: raw.value,
+                expiresAt: raw.expiresAt || '',
+                daysLeft: raw.daysLeft
+            };
+        }
+        return { value: raw.value, expiresAt: '', daysLeft: null };
+    }
+
+    function lookupRawValidEntry(propertyId, unitCode) {
         if (!_valid || !propertyId || !unitCode) return null;
         var map = _valid[String(propertyId)] || {};
         if (map[unitCode] && map[unitCode].value != null && map[unitCode].value !== '') {
@@ -122,6 +162,21 @@
             }
         }
         return null;
+    }
+
+    function lookupValidEntry(propertyId, unitCode) {
+        return liveValidEntry(lookupRawValidEntry(propertyId, unitCode));
+    }
+
+    function scheduleEngineeringDisplayRefresh() {
+        if (typeof refreshEngineeringValuesDisplay !== 'function') return;
+        var hourMs = 60 * 60 * 1000;
+        setInterval(function() {
+            refreshEngineeringValuesDisplay();
+        }, hourMs);
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) refreshEngineeringValuesDisplay();
+        });
     }
 
     function lookupValidValue(propertyId, unitCode) {
@@ -176,9 +231,13 @@
         window.lookupCadastroSalePrice = lookupSalePrice;
         window.invalidateEngineeringCache = invalidateEngineeringCache;
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', function() { fetchValidEngineering(); });
+            document.addEventListener('DOMContentLoaded', function() {
+                fetchValidEngineering();
+                scheduleEngineeringDisplayRefresh();
+            });
         } else {
             fetchValidEngineering();
+            scheduleEngineeringDisplayRefresh();
         }
     }
 })();
