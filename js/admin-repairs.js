@@ -89,10 +89,12 @@ async function fetchRepairsFromFirestore() {
 async function loadAdminRepairs() {
     var section = document.getElementById('repairs');
     if (!section) return;
+    var cards = document.getElementById('adminRepairsCards');
     var tbody = document.getElementById('adminRepairsTableBody');
-    if (!tbody) return;
+    if (!cards && !tbody) return;
     var statusEl = document.getElementById('repairSyncStatus');
     if (statusEl) { statusEl.style.display = 'none'; statusEl.className = 'repair-sync-status'; statusEl.textContent = ''; }
+    if (cards) cards.innerHTML = '<div class="er-empty"><p>Carregando reparos…</p></div>';
 
     // Executar Firestore E Cloud Function EM PARALELO - unir resultados (evita cache parcial em qualquer plataforma)
     var fromFirestore = [];
@@ -160,7 +162,8 @@ async function loadAdminRepairs() {
 
     var repairs = getAdminRepairs();
     if (repairs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9">Nenhuma solicitação de reparo cadastrada.</td></tr>';
+        if (cards) cards.innerHTML = '<div class="er-empty"><p>Nenhuma solicitação de reparo cadastrada.</p></div>';
+        if (tbody) tbody.innerHTML = '';
         return;
     }
 
@@ -178,7 +181,7 @@ async function loadAdminRepairs() {
     var esc = typeof escapeHtml === 'function' ? escapeHtml : function(t) {
         return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     };
-    tbody.innerHTML = repairs.map(function(r) {
+    var html = repairs.map(function(r) {
         var idVal = typeof r.id === 'string' ? "'" + String(r.id).replace(/'/g, "\\'") + "'" : r.id;
         var deleteBtn = canDelete ? ' <button class="btn-action btn-delete" onclick="deleteRepairAdmin(' + idVal + ')" title="Excluir (apenas Super Admin)"><i class="fas fa-trash"></i></button>' : '';
         var statusKey = esc(r.status || '');
@@ -186,8 +189,25 @@ async function loadAdminRepairs() {
         var stLower = String(r.status || '').toLowerCase();
         var slaOver = r.slaDueAt && stLower !== 'concluido' && stLower !== 'cancelado' && new Date(r.slaDueAt).getTime() < Date.now();
         var slaHtml = slaOver ? '<span style="color:#c0392b;font-weight:600;">' + esc(slaTxt) + '</span>' : esc(slaTxt);
-        return '<tr><td>#' + esc(r.id) + '</td><td>' + esc(r.clientName || '-') + '</td><td>' + esc(r.clientEmail || '-') + '</td><td>' + esc(r.propertyTitle || r.propertyId || '-') + '</td><td>' + esc(r.location || '-') + '</td><td><span class="status-badge status-' + statusKey + '">' + esc(statusLabels[r.status] || r.status) + '</span></td><td>' + slaHtml + '</td><td>' + esc(typeof formatDate === 'function' ? formatDate(r.createdAt) : r.createdAt) + '</td><td><button class="btn-action btn-edit" onclick="openRepairEditModal(' + idVal + ')" title="Editar status"><i class="fas fa-edit"></i></button> <button class="btn-action btn-view" onclick="viewAdminRepairDetails(' + idVal + ')" title="Ver detalhes"><i class="fas fa-eye"></i></button>' + deleteBtn + '</td></tr>';
+        var cardClass = slaOver ? ' admin-card--alert' : '';
+        return '<article class="admin-card' + cardClass + '">' +
+            '<div class="admin-card-top">' +
+            '<div><div class="admin-card-title">#' + esc(r.id) + ' · ' + esc(r.propertyTitle || r.propertyId || '-') + '</div>' +
+            '<div class="admin-card-meta">' + esc(r.clientName || '-') + ' · ' + esc(r.clientEmail || '-') + '</div></div>' +
+            '<span class="status-badge status-' + statusKey + '">' + esc(statusLabels[r.status] || r.status) + '</span>' +
+            '</div>' +
+            '<dl class="admin-card-grid">' +
+            '<div><dt>Localização</dt><dd>' + esc(r.location || '-') + '</dd></div>' +
+            '<div><dt>SLA</dt><dd>' + slaHtml + '</dd></div>' +
+            '<div><dt>Data</dt><dd>' + esc(typeof formatDate === 'function' ? formatDate(r.createdAt) : r.createdAt) + '</dd></div>' +
+            '</dl>' +
+            '<div class="admin-card-actions action-buttons">' +
+            '<button class="btn-action btn-edit" onclick="openRepairEditModal(' + idVal + ')" title="Editar status"><i class="fas fa-edit"></i></button> ' +
+            '<button class="btn-action btn-view" onclick="viewAdminRepairDetails(' + idVal + ')" title="Ver detalhes"><i class="fas fa-eye"></i></button>' +
+            deleteBtn + '</div></article>';
     }).join('');
+    if (cards) cards.innerHTML = html;
+    if (tbody) tbody.innerHTML = '';
 }
 
 function fillRepairResponsavelOptions(selectedId) {

@@ -4300,25 +4300,91 @@ tr.row-renewal-due { background: #fffbeb; }
 
 #legal .content-card,
 #rentals .content-card,
-#properties .content-card {
+#properties .content-card,
+#reservations,
+#sales,
+#boletos,
+#repairs {
     overflow-x: hidden;
     max-width: 100%;
 }
 .er-cards,
-.pu-cards {
+.pu-cards,
+.admin-cards {
     display: flex;
     flex-direction: column;
     gap: 12px;
     max-width: 100%;
 }
 .er-card,
-.pu-card {
+.pu-card,
+.admin-card {
     border: 1px solid var(--admin-border);
     border-radius: 12px;
     padding: 14px 16px;
     background: #fff;
     max-width: 100%;
     box-sizing: border-box;
+}
+.admin-card--alert {
+    border-color: #f59e0b;
+    background: #fffbeb;
+}
+.admin-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.admin-card-title {
+    font-weight: 600;
+    font-size: 0.98rem;
+    line-height: 1.3;
+    word-break: break-word;
+}
+.admin-card-meta {
+    color: var(--admin-text-muted);
+    font-size: 0.84rem;
+    margin-top: 4px;
+    line-height: 1.4;
+    word-break: break-word;
+}
+.admin-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px 12px;
+    margin-top: 8px;
+    font-size: 0.86rem;
+}
+.admin-card-grid dt {
+    margin: 0;
+    color: var(--admin-text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+.admin-card-grid dd {
+    margin: 2px 0 0;
+    word-break: break-word;
+}
+.admin-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+    align-items: center;
+}
+.admin-table-sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    border: 0 !important;
 }
 .er-card-head { margin-bottom: 6px; }
 .er-card-meta {

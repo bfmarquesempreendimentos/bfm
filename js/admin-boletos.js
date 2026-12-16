@@ -21,9 +21,15 @@ function adminBoletosStatusClass(st) {
 }
 
 async function loadAdminBoletos() {
+  var cards = document.getElementById('adminBoletosCards');
   var tbody = document.getElementById('adminBoletosTableBody');
-  if (!tbody) return;
-  tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;">Carregando...</td></tr>';
+  if (!cards && !tbody) return;
+  function setMsg(msg, isError) {
+    var html = '<div class="er-empty"' + (isError ? ' style="color:#c0392b;"' : '') + '><p>' + msg + '</p></div>';
+    if (cards) cards.innerHTML = html;
+    if (tbody) tbody.innerHTML = '';
+  }
+  setMsg('Carregando…');
   var filterEl = document.getElementById('adminBoletosFilterEmail');
   var filterEmail = filterEl ? (filterEl.value || '').trim().toLowerCase() : '';
   try {
@@ -32,10 +38,10 @@ async function loadAdminBoletos() {
     var data = await adminPostJson('/adminBoletosMutate', payload);
     var rows = (data && data.boletos) ? data.boletos : [];
     if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;">Nenhum boleto cadastrado.</td></tr>';
+      setMsg('Nenhum boleto cadastrado.');
       return;
     }
-    tbody.innerHTML = rows.map(function(b) {
+    var html = rows.map(function(b) {
       var st = b.status || 'pendente';
       var actions = '';
       if (st !== 'pago') {
@@ -45,19 +51,25 @@ async function loadAdminBoletos() {
         actions += '<a class="btn-action btn-view" href="' + adminBoletosEscape(b.comprovanteUrl) + '" target="_blank" rel="noopener" title="Ver comprovante"><i class="fas fa-file-invoice"></i></a> ';
       }
       actions += '<button type="button" class="btn-action btn-delete" onclick="deleteAdminBoleto(\'' + adminBoletosEscape(b.id).replace(/'/g, "\\'") + '\')" title="Excluir"><i class="fas fa-trash"></i></button>';
-      return '<tr>' +
-        '<td>' + adminBoletosEscape(b.clientEmail) + '</td>' +
-        '<td>' + adminBoletosEscape(b.parcela || '—') + '</td>' +
-        '<td>' + adminBoletosEscape(b.propertyTitle || '—') + '</td>' +
-        '<td>R$ ' + Number(b.valor || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 }) + '</td>' +
-        '<td>' + adminBoletosEscape(typeof formatDate === 'function' ? formatDate(b.vencimento) : b.vencimento) + '</td>' +
-        '<td><span class="status-badge ' + adminBoletosStatusClass(st) + '">' + adminBoletosEscape(adminBoletosStatusLabel(st)) + '</span>' +
-        (b.comprovanteUrl && st !== 'pago' ? ' <small>comprovante</small>' : '') + '</td>' +
-        '<td>' + actions + '</td></tr>';
+      return '<article class="admin-card">' +
+        '<div class="admin-card-top">' +
+        '<div><div class="admin-card-title">' + adminBoletosEscape(b.propertyTitle || 'Boleto') +
+        (b.parcela ? ' · ' + adminBoletosEscape(b.parcela) : '') + '</div>' +
+        '<div class="admin-card-meta">' + adminBoletosEscape(b.clientEmail) + '</div></div>' +
+        '<span class="status-badge ' + adminBoletosStatusClass(st) + '">' + adminBoletosEscape(adminBoletosStatusLabel(st)) + '</span>' +
+        '</div>' +
+        '<dl class="admin-card-grid">' +
+        '<div><dt>Valor</dt><dd>R$ ' + Number(b.valor || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 }) + '</dd></div>' +
+        '<div><dt>Vencimento</dt><dd>' + adminBoletosEscape(typeof formatDate === 'function' ? formatDate(b.vencimento) : b.vencimento) + '</dd></div>' +
+        (b.comprovanteUrl && st !== 'pago' ? '<div><dt>Anexo</dt><dd>Comprovante enviado</dd></div>' : '') +
+        '</dl>' +
+        '<div class="admin-card-actions action-buttons">' + actions + '</div>' +
+        '</article>';
     }).join('');
+    if (cards) cards.innerHTML = html;
+    if (tbody) tbody.innerHTML = '';
   } catch (err) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;color:#c0392b;">' +
-      adminBoletosEscape(err.message || 'Erro ao carregar') + '</td></tr>';
+    setMsg(adminBoletosEscape(err.message || 'Erro ao carregar'), true);
   }
 }
 

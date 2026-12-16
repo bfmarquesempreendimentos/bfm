@@ -737,42 +737,44 @@ function formatCreatedBySale(sale) {
 }
 
 function renderSalesTable() {
+    const cards = document.getElementById('salesCards');
     const tbody = document.getElementById('salesTableBody');
-    if (!tbody) return;
-    
+    if (!cards && !tbody) return;
+
     const sales = getSalesData();
     if (sales.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="10">Nenhuma venda cadastrada.</td></tr>';
+        if (cards) cards.innerHTML = '<div class="er-empty"><p>Nenhuma venda cadastrada.</p></div>';
+        if (tbody) tbody.innerHTML = '';
         return;
     }
-    
-    tbody.innerHTML = sales.map(sale => {
+
+    const html = sales.map(sale => {
         const id = sale.id;
         const idAttr = typeof id === 'string' ? `'${String(id).replace(/'/g, "\\'")}'` : id;
-        return `
-        <tr>
-            <td title="${String(sale.clientCPF || '').replace(/"/g, '&quot;')}">${id}</td>
-            <td>${sale.propertyTitle || 'Imóvel'}</td>
-            <td>${sale.unitCode || '—'}</td>
-            <td>${sale.clientName || ''}</td>
-            <td>${maskDocForSalesTable(sale.clientCPF)}</td>
-            <td>${sale.clientEmail || ''}</td>
-            <td>R$ ${Number(sale.salePrice || 0).toLocaleString('pt-BR')}</td>
-            <td>${formatDate(sale.saleDate)}</td>
-            <td style="font-size:0.85rem;max-width:140px;">${formatCreatedBySale(sale)}</td>
-            <td>
-                <button type="button" class="btn-action" onclick="if (typeof openUnitDossier === 'function') openUnitDossier('${String(sale.propertyId || '').replace(/'/g, '')}', '${String(sale.unitCode || '').replace(/'/g, "\\'")}')" title="Ficha da unidade">
-                    <i class="fas fa-folder-open"></i>
-                </button>
-                <button type="button" class="btn-action btn-secondary" onclick="beginEditSale(${idAttr})" title="Editar">
-                    <i class="fas fa-edit"></i>
-                </button>
-                <button class="btn-action btn-delete" onclick="deleteSale(${idAttr})" title="Excluir">
-                    <i class="fas fa-trash"></i>
-                </button>
-            </td>
-        </tr>
-    `}).join('');
+        const actions =
+            '<button type="button" class="btn-action" onclick="if (typeof openUnitDossier === \'function\') openUnitDossier(\'' + String(sale.propertyId || '').replace(/'/g, '') + '\', \'' + String(sale.unitCode || '').replace(/'/g, "\\'") + '\')" title="Ficha da unidade"><i class="fas fa-folder-open"></i></button>' +
+            '<button type="button" class="btn-action btn-secondary" onclick="beginEditSale(' + idAttr + ')" title="Editar"><i class="fas fa-edit"></i></button>' +
+            '<button class="btn-action btn-delete" onclick="deleteSale(' + idAttr + ')" title="Excluir"><i class="fas fa-trash"></i></button>';
+        return '<article class="admin-card">' +
+            '<div class="admin-card-top">' +
+            '<div><div class="admin-card-title">' + (sale.propertyTitle || 'Imóvel') +
+            (sale.unitCode ? ' · ' + sale.unitCode : '') + '</div>' +
+            '<div class="admin-card-meta">' + (sale.clientName || 'Cliente') +
+            (sale.clientEmail ? ' · ' + sale.clientEmail : '') + '</div></div>' +
+            '<span class="status-badge status-completed">R$ ' + Number(sale.salePrice || 0).toLocaleString('pt-BR') + '</span>' +
+            '</div>' +
+            '<dl class="admin-card-grid">' +
+            '<div><dt>ID</dt><dd>' + id + '</dd></div>' +
+            '<div><dt>CPF/CNPJ</dt><dd title="' + String(sale.clientCPF || '').replace(/"/g, '&quot;') + '">' + maskDocForSalesTable(sale.clientCPF) + '</dd></div>' +
+            '<div><dt>Data</dt><dd>' + formatDate(sale.saleDate) + '</dd></div>' +
+            '<div><dt>Registrado por</dt><dd>' + formatCreatedBySale(sale) + '</dd></div>' +
+            '</dl>' +
+            '<div class="admin-card-actions action-buttons">' + actions + '</div>' +
+            '</article>';
+    }).join('');
+
+    if (cards) cards.innerHTML = html;
+    if (tbody) tbody.innerHTML = '';
 }
 
 var editingSaleFirestoreId = null;
@@ -2171,19 +2173,27 @@ function adminReservationMutate(payload) {
 }
 
 function loadReservationsData(force) {
+    var cards = document.getElementById('reservationsCards');
     var tbody = document.getElementById('reservationsTableBody');
-    if (!tbody) return;
+    if (!cards && !tbody) return;
+
+    function setReservationsMessage(msg, isError) {
+        var html = '<div class="er-empty"' + (isError ? ' style="color:#b91c1c;"' : '') + '><p>' + msg + '</p></div>';
+        if (cards) cards.innerHTML = html;
+        if (tbody) tbody.innerHTML = '';
+    }
+
     applyAdminReservationPermissions();
     if (!adminCan('reservations_read') && !adminCan('reservations')) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px;">Sem permissão para ver reservas.</td></tr>';
+        setReservationsMessage('Sem permissão para ver reservas.');
         return;
     }
     populateReservationPropertyFilter();
     if (!ensureAdminApiReady()) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px;">Faça login para ver reservas.</td></tr>';
+        setReservationsMessage('Faça login para ver reservas.');
         return;
     }
-    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px;">Carregando reservas...</td></tr>';
+    setReservationsMessage('Carregando reservas…');
     var statusEl = document.getElementById('resFilterStatus');
     var propEl = document.getElementById('resFilterProperty');
     var expEl = document.getElementById('resFilterExpiring');
@@ -2206,7 +2216,7 @@ function loadReservationsData(force) {
         if (elE) elE.textContent = stats.expiringToday != null ? stats.expiringToday : '0';
         if (elR) elR.textContent = stats.renewalDue != null ? stats.renewalDue : '0';
         if (!rows.length) {
-            tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px;">Nenhuma reserva encontrada.</td></tr>';
+            setReservationsMessage('Nenhuma reserva encontrada.');
             return;
         }
         var htmlRows = rows.map(function(reservation) {
@@ -2221,7 +2231,7 @@ function loadReservationsData(force) {
                 ? reservationDisplayStatus(reservation)
                 : (typeof reservationStatusLabel === 'function' ? reservationStatusLabel(reservation.status) : getStatusText(reservation.status));
             var statusClass = reservation.renewalDue ? 'renewal-due' : reservation.status;
-            var rowClass = reservation.renewalDue ? ' class="row-renewal-due"' : '';
+            var cardClass = reservation.renewalDue ? ' admin-card--alert' : '';
             var actions = '<button class="btn-action btn-view" onclick="viewReservation(\'' + rid + '\')" title="Detalhes"><i class="fas fa-eye"></i></button>';
             if (reservation.propertyId && typeof openUnitDossier === 'function') {
                 actions += '<button class="btn-action" onclick="openUnitDossier(\'' + String(reservation.propertyId).replace(/'/g, '') + '\', \'' + String(reservation.unitCode || '').replace(/'/g, "\\'") + '\')" title="Ficha da unidade"><i class="fas fa-folder-open"></i></button>';
@@ -2248,22 +2258,28 @@ function loadReservationsData(force) {
                 actions += '<button class="btn-action btn-approve" onclick="openSaleFromReservation(\'' + rid + '\')" title="Cadastrar em Vendas"><i class="fas fa-shopping-cart"></i></button>';
             }
             }
-            return '<tr' + rowClass + '>' +
-                '<td>' + title + '</td>' +
-                '<td>' + (reservation.unitCode || '—') + '</td>' +
-                '<td>' + brokerName + '</td>' +
-                '<td>' + clientName + '</td>' +
-                '<td>' + requested + '</td>' +
-                '<td>' + expires + '</td>' +
-                '<td><span class="status-badge status-' + statusClass + '">' + statusLabel + '</span></td>' +
-                '<td><div class="action-buttons">' + actions + '</div></td>' +
-                '</tr>';
+            return '<article class="admin-card' + cardClass + '">' +
+                '<div class="admin-card-top">' +
+                '<div><div class="admin-card-title">' + title +
+                (reservation.unitCode ? ' · ' + reservation.unitCode : '') + '</div>' +
+                '<div class="admin-card-meta">Corretor: ' + brokerName + ' · Cliente: ' + clientName + '</div></div>' +
+                '<span class="status-badge status-' + statusClass + '">' + statusLabel + '</span>' +
+                '</div>' +
+                '<dl class="admin-card-grid">' +
+                '<div><dt>Solicitada</dt><dd>' + requested + '</dd></div>' +
+                '<div><dt>Expira</dt><dd>' + expires + '</dd></div>' +
+                '</dl>' +
+                '<div class="admin-card-actions action-buttons">' + actions + '</div>' +
+                '</article>';
         });
-        if (typeof adminRenderHtmlChunks === 'function') {
-            adminRenderHtmlChunks(tbody, htmlRows);
-        } else {
-            tbody.innerHTML = htmlRows.join('');
+        if (cards) {
+            if (typeof adminRenderHtmlChunks === 'function') {
+                adminRenderHtmlChunks(cards, htmlRows);
+            } else {
+                cards.innerHTML = htmlRows.join('');
+            }
         }
+        if (tbody) tbody.innerHTML = '';
     }
 
     function fetchReservationsList() {
@@ -2292,7 +2308,7 @@ function loadReservationsData(force) {
         }
     }
     syncPromise.then(fetchReservationsList).catch(function(err) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px;color:#b91c1c;">' + (err.message || 'Erro ao carregar reservas.') + '</td></tr>';
+        setReservationsMessage(err.message || 'Erro ao carregar reservas.', true);
     });
 }
 
