@@ -768,6 +768,10 @@
         if (!amount && kind === 'condominio' && _property && _property.condoDefaultAmount) {
             amount = parseMoneyInput(_property.condoDefaultAmount) || _property.condoDefaultAmount;
         }
+        if (!amount && kind === 'iptu') {
+            var iptuEl = document.getElementById('ueIptuMonthly');
+            amount = parseMoneyInput(iptuEl ? iptuEl.value : '') || amount;
+        }
         var count = (document.getElementById('ueChargeCount') || {}).value;
         if (!base) {
             if (typeof showMessage === 'function') showMessage('Informe o primeiro vencimento.', 'warning');
@@ -787,6 +791,10 @@
         syncChargeListFromDom('unit');
         var extra = {};
         if (kind === 'condominio' && _property && _property.condoDefaultAmount) extra.amount = _property.condoDefaultAmount;
+        if (kind === 'iptu') {
+            var iptuAmt = parseMoneyInput((document.getElementById('ueIptuMonthly') || {}).value || '');
+            if (iptuAmt) extra.amount = iptuAmt;
+        }
         _unitCharges.push(blankCharge(kind, extra));
         renderChargeList('ueCharges', _unitCharges, 'unit');
     }
@@ -1255,6 +1263,7 @@
         set('ueUnitCode', unitCode);
         set('ueMatricula', r ? r.matricula : '');
         set('ueInscricao', r ? r.inscricaoMunicipal : '');
+        set('ueIptuMonthly', r && r.iptuMonthlyAmount != null && r.iptuMonthlyAmount !== '' ? formatMoney(r.iptuMonthlyAmount) : '');
         set('ueOccupancy', r ? (r.occupancy || '') : '');
         set('ueKeysHandoverDate', r ? (r.keysHandoverDate || '') : '');
         set('ueLeaseTenant', r ? (r.leaseTenant || '') : '');
@@ -2091,6 +2100,7 @@
             unitCode: unit,
             matricula: document.getElementById('ueMatricula').value,
             inscricaoMunicipal: document.getElementById('ueInscricao').value,
+            iptuMonthlyAmount: parseMoneyInput((document.getElementById('ueIptuMonthly') || {}).value || ''),
             occupancy: document.getElementById('ueOccupancy') ? document.getElementById('ueOccupancy').value : '',
             keysHandoverDate: document.getElementById('ueKeysHandoverDate')
                 ? document.getElementById('ueKeysHandoverDate').value

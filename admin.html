@@ -1345,8 +1345,8 @@
                     <canvas id="financeCashFlowChart" height="220"></canvas>
                 </div>
                 <div class="content-card" id="financePortfolioBox">
-                    <h3 style="margin-top:0;">Encargos do portfólio</h3>
-                    <p class="form-hint">IPTU, condomínio, seguro e manutenção lidos das fichas — a vencer (45 dias) ou atrasados. Não substitui o livro-caixa: use “Lançar” para criar a saída aqui.</p>
+                    <h3 style="margin-top:0;">Despesas fixas do portfólio (IPTU e encargos)</h3>
+                    <p class="form-hint">Lê IPTU, condomínio, seguro e manutenção das fichas do Portfólio (a vencer em 45 dias ou atrasados). Use “Lançar” para registrar a saída no livro-caixa. O valor mensal do IPTU fica na ficha da unidade; gere as parcelas lá para aparecerem aqui.</p>
                     <div id="financePortfolioCharges"></div>
                 </div>
             </div>
@@ -2088,6 +2088,9 @@
                         </label>
                         <label>Inscrição municipal / IPTU
                             <input type="text" id="ueInscricao">
+                        </label>
+                        <label>IPTU mensal (despesa fixa)
+                            <input type="text" id="ueIptuMonthly" placeholder="R$ 180,00" inputmode="decimal" onblur="if (typeof formatUeMoneyField === 'function') formatUeMoneyField('ueIptuMonthly')" title="Valor pago todo mês — vira encargo e aparece no Financeiro">
                         </label>
                         <label>Situação da unidade
                             <select id="ueOccupancy" onchange="onUnitOccupancyChange()">

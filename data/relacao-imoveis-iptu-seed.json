@@ -1,0 +1,1815 @@
+{
+  "source": "RELACAO IMOVEIS B F MARQUES (xls dez/2026)",
+  "note": "Planilha traz inscrição/matrícula, NÃO o valor mensal do IPTU. Encargos financeiros só após preencher iptuMonthlyAmount.",
+  "matchedCatalogUnits": [
+    {
+      "propertyId": 8,
+      "propertyName": "CASA LUXO MARICÁ - CONDOMÍNIO ELISA BEACH",
+      "unitCode": "Casa única",
+      "inscricaoMunicipal": "13483",
+      "matricula": "",
+      "caracteristica": "CASA",
+      "sheetN": "4",
+      "endereco": "RUA IRINEU FERREIRA PINTO",
+      "bairro": "MARICA",
+      "cidade": "MARICA",
+      "numero": "374",
+      "complemento": "UNIDADE 131",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 4,
+      "propertyName": "LARANJAL - RUA JUSSARA, 178",
+      "unitCode": "CS 03",
+      "inscricaoMunicipal": "802598-004",
+      "matricula": "84.677",
+      "caracteristica": "CASA",
+      "sheetN": "38",
+      "endereco": "RUA JUSSARA",
+      "bairro": "LARANJAL",
+      "cidade": "SÃO GONÇALO",
+      "numero": "178",
+      "complemento": "CASA 03",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 4,
+      "propertyName": "LARANJAL - RUA JUSSARA, 178",
+      "unitCode": "CS 05",
+      "inscricaoMunicipal": "802598-006",
+      "matricula": "84.679",
+      "caracteristica": "CASA",
+      "sheetN": "39",
+      "endereco": "RUA JUSSARA",
+      "bairro": "LARANJAL",
+      "cidade": "SÃO GONÇALO",
+      "numero": "178",
+      "complemento": "CASA 05",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 4,
+      "propertyName": "LARANJAL - RUA JUSSARA, 178",
+      "unitCode": "CS 06",
+      "inscricaoMunicipal": "802598-007",
+      "matricula": "84.680",
+      "caracteristica": "CASA",
+      "sheetN": "40",
+      "endereco": "RUA JUSSARA",
+      "bairro": "LARANJAL",
+      "cidade": "SÃO GONÇALO",
+      "numero": "178",
+      "complemento": "CASA 06",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 4,
+      "propertyName": "LARANJAL - RUA JUSSARA, 178",
+      "unitCode": "CS 08",
+      "inscricaoMunicipal": "802598-009",
+      "matricula": "84.682",
+      "caracteristica": "CASA",
+      "sheetN": "42",
+      "endereco": "RUA JUSSARA",
+      "bairro": "LARANJAL",
+      "cidade": "SÃO GONÇALO",
+      "numero": "178",
+      "complemento": "CASA 08",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 4,
+      "propertyName": "LARANJAL - RUA JUSSARA, 178",
+      "unitCode": "CS 09",
+      "inscricaoMunicipal": "802598-010",
+      "matricula": "84.683",
+      "caracteristica": "CASA",
+      "sheetN": "43",
+      "endereco": "RUA JUSSARA",
+      "bairro": "LARANJAL",
+      "cidade": "SÃO GONÇALO",
+      "numero": "178",
+      "complemento": "CASA 09",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 4,
+      "propertyName": "LARANJAL - RUA JUSSARA, 178",
+      "unitCode": "CS 10",
+      "inscricaoMunicipal": "802598-011",
+      "matricula": "84.684",
+      "caracteristica": "CASA",
+      "sheetN": "44",
+      "endereco": "RUA JUSSARA",
+      "bairro": "LARANJAL",
+      "cidade": "SÃO GONÇALO",
+      "numero": "178",
+      "complemento": "CASA 10",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 4,
+      "propertyName": "LARANJAL - RUA JUSSARA, 178",
+      "unitCode": "CS 11",
+      "inscricaoMunicipal": "802598-012",
+      "matricula": "84.685",
+      "caracteristica": "CASA",
+      "sheetN": "45",
+      "endereco": "RUA JUSSARA",
+      "bairro": "LARANJAL",
+      "cidade": "SÃO GONÇALO",
+      "numero": "178",
+      "complemento": "CASA 11",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 4,
+      "propertyName": "LARANJAL - RUA JUSSARA, 178",
+      "unitCode": "CS 12",
+      "inscricaoMunicipal": "802598-013",
+      "matricula": "84.686",
+      "caracteristica": "CASA",
+      "sheetN": "46",
+      "endereco": "RUA JUSSARA",
+      "bairro": "LARANJAL",
+      "cidade": "SÃO GONÇALO",
+      "numero": "178",
+      "complemento": "CASA 12",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 4,
+      "propertyName": "LARANJAL - RUA JUSSARA, 178",
+      "unitCode": "CS 13",
+      "inscricaoMunicipal": "802598-014",
+      "matricula": "84.688",
+      "caracteristica": "CASA",
+      "sheetN": "",
+      "endereco": "RUA JUSSARA",
+      "bairro": "LARANJAL",
+      "cidade": "SÃO GONÇALO",
+      "numero": "178",
+      "complemento": "CASA 13",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 2,
+      "propertyName": "RESIDENCIAL ITAÚNA - RUA ALCIO SOUTO",
+      "unitCode": "casa base",
+      "inscricaoMunicipal": "154828-001",
+      "matricula": "69.061",
+      "caracteristica": "CASA",
+      "sheetN": "47",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "348",
+      "complemento": "CASA BASE",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 2,
+      "propertyName": "RESIDENCIAL ITAÚNA - RUA ALCIO SOUTO",
+      "unitCode": "casa 01",
+      "inscricaoMunicipal": "154828-002",
+      "matricula": "69.062",
+      "caracteristica": "CASA",
+      "sheetN": "48",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "348",
+      "complemento": "CASA 01",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 2,
+      "propertyName": "RESIDENCIAL ITAÚNA - RUA ALCIO SOUTO",
+      "unitCode": "casa 02",
+      "inscricaoMunicipal": "154828-003",
+      "matricula": "69.063",
+      "caracteristica": "CASA",
+      "sheetN": "49",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "348",
+      "complemento": "CASA 02",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 2,
+      "propertyName": "RESIDENCIAL ITAÚNA - RUA ALCIO SOUTO",
+      "unitCode": "casa 06",
+      "inscricaoMunicipal": "154828-007",
+      "matricula": "69.067",
+      "caracteristica": "CASA",
+      "sheetN": "50",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "348",
+      "complemento": "CASA 06",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 101",
+      "inscricaoMunicipal": "366126-001",
+      "matricula": "68.904",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "51",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "101",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 103",
+      "inscricaoMunicipal": "366126-003",
+      "matricula": "68.906",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "52",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "103",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 104",
+      "inscricaoMunicipal": "366126-004",
+      "matricula": "68.907",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "53",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "104",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 105",
+      "inscricaoMunicipal": "366126-005",
+      "matricula": "68.908",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "54",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "105",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 106",
+      "inscricaoMunicipal": "366126-006",
+      "matricula": "68.909",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "55",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "106",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 107",
+      "inscricaoMunicipal": "366126-007",
+      "matricula": "68.910",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "56",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "107",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 108",
+      "inscricaoMunicipal": "366126-008",
+      "matricula": "68.911",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "57",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "108",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 109",
+      "inscricaoMunicipal": "366126-009",
+      "matricula": "68.912",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "58",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "109",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 110",
+      "inscricaoMunicipal": "366126-010",
+      "matricula": "68.913",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "59",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "110",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 201",
+      "inscricaoMunicipal": "366126-011",
+      "matricula": "68.914",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "60",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "201",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 202",
+      "inscricaoMunicipal": "366126-012",
+      "matricula": "68.915",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "61",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "202",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 203",
+      "inscricaoMunicipal": "366126-013",
+      "matricula": "68.916",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "62",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "203",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 204",
+      "inscricaoMunicipal": "366126-014",
+      "matricula": "68.917",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "63",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "204",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 206",
+      "inscricaoMunicipal": "366126-016",
+      "matricula": "68.919",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "64",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "206",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 207",
+      "inscricaoMunicipal": "366126-017",
+      "matricula": "68.920",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "65",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "207",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 208",
+      "inscricaoMunicipal": "366126-018",
+      "matricula": "68.921",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "66",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "208",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 209",
+      "inscricaoMunicipal": "366126-019",
+      "matricula": "68.922",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "67",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "209",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 7,
+      "propertyName": "EDIFÍCIO NOVA CIDADE - RUA ALCIO SOUTO, 576",
+      "unitCode": "APTO 210",
+      "inscricaoMunicipal": "366126-020",
+      "matricula": "68.923",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "68",
+      "endereco": "RUA GENERAL ALCIO SOUTO",
+      "bairro": "NOVA CIDADE",
+      "cidade": "SÃO GONÇALO",
+      "numero": "576",
+      "complemento": "210",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 101",
+      "inscricaoMunicipal": "359068-001",
+      "matricula": "84.382",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "69",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "101",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 102",
+      "inscricaoMunicipal": "359068-002",
+      "matricula": "84.383",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "70",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "102",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 103",
+      "inscricaoMunicipal": "359068-003",
+      "matricula": "84.384",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "71",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "103",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 104",
+      "inscricaoMunicipal": "359068-004",
+      "matricula": "84.385",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "72",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "104",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 105",
+      "inscricaoMunicipal": "359068-005",
+      "matricula": "84.386",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "73",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "105",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 106",
+      "inscricaoMunicipal": "359068-006",
+      "matricula": "84.387",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "74",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "106",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 107",
+      "inscricaoMunicipal": "359068-007",
+      "matricula": "84.388",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "75",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "107",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 108",
+      "inscricaoMunicipal": "359068-008",
+      "matricula": "84.389",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "76",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "108",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 109",
+      "inscricaoMunicipal": "359068-009",
+      "matricula": "84.390",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "77",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "109",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 110",
+      "inscricaoMunicipal": "359068-010",
+      "matricula": "84.391",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "78",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "110",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 202",
+      "inscricaoMunicipal": "359068-012",
+      "matricula": "84.393",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "80",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "202",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 203",
+      "inscricaoMunicipal": "359068-013",
+      "matricula": "84.394",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "81",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "203",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 204",
+      "inscricaoMunicipal": "359068-014",
+      "matricula": "84.395",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "82",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "204",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 205",
+      "inscricaoMunicipal": "359068-015",
+      "matricula": "84.396",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "83",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "205",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 206",
+      "inscricaoMunicipal": "359068-016",
+      "matricula": "84.397",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "84",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "206",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 207",
+      "inscricaoMunicipal": "359068-017",
+      "matricula": "84.398",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "85",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "207",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 208",
+      "inscricaoMunicipal": "359068-018",
+      "matricula": "84.399",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "86",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "208",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 209",
+      "inscricaoMunicipal": "359068-019",
+      "matricula": "84.400",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "87",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "209",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 3,
+      "propertyName": "EDIFÍCIO BANDEIRANTES - R LOPES DA CRUZ, 136",
+      "unitCode": "APTO 210",
+      "inscricaoMunicipal": "359068-020",
+      "matricula": "84.401",
+      "caracteristica": "APARTAMENTO",
+      "sheetN": "88",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "136",
+      "complemento": "210",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 6,
+      "propertyName": "RESIDENCIAL COELHO - RUA DR LOPES DA CRUZ",
+      "unitCode": "casa 05",
+      "inscricaoMunicipal": "359067-006",
+      "matricula": "83.625",
+      "caracteristica": "CASA",
+      "sheetN": "89",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "122",
+      "complemento": "CASA 05",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 6,
+      "propertyName": "RESIDENCIAL COELHO - RUA DR LOPES DA CRUZ",
+      "unitCode": "casa 07",
+      "inscricaoMunicipal": "359067-008",
+      "matricula": "83.627",
+      "caracteristica": "CASA",
+      "sheetN": "90",
+      "endereco": "RUA D LOPES DA CRUZ",
+      "bairro": "COELHO",
+      "cidade": "SÃO GONÇALO",
+      "numero": "122",
+      "complemento": "CASA 07",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 5,
+      "propertyName": "APOLO - RUA MARIA JOSÉ ARRUDA BARBOSA LT 02 QD 18 - ITABORAÍ",
+      "unitCode": "casa 02",
+      "inscricaoMunicipal": "206833-001",
+      "matricula": "54.766",
+      "caracteristica": "CASA",
+      "sheetN": "92",
+      "endereco": "RUA MARIA JOSE DE ARRUDA BARBOSA",
+      "bairro": "APOLO",
+      "cidade": "ITABORAI",
+      "numero": "270",
+      "complemento": "CASA 02",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 5,
+      "propertyName": "APOLO - RUA MARIA JOSÉ ARRUDA BARBOSA LT 02 QD 18 - ITABORAÍ",
+      "unitCode": "casa 03",
+      "inscricaoMunicipal": "206834-001",
+      "matricula": "54.767",
+      "caracteristica": "CASA",
+      "sheetN": "93",
+      "endereco": "RUA MARIA JOSE DE ARRUDA BARBOSA",
+      "bairro": "APOLO",
+      "cidade": "ITABORAI",
+      "numero": "270",
+      "complemento": "CASA 03",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 5,
+      "propertyName": "APOLO - RUA MARIA JOSÉ ARRUDA BARBOSA LT 02 QD 18 - ITABORAÍ",
+      "unitCode": "casa 06",
+      "inscricaoMunicipal": "206837-001",
+      "matricula": "54.770",
+      "caracteristica": "CASA",
+      "sheetN": "94",
+      "endereco": "RUA MARIA JOSE DE ARRUDA BARBOSA",
+      "bairro": "APOLO",
+      "cidade": "ITABORAI",
+      "numero": "270",
+      "complemento": "CASA 06",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 5,
+      "propertyName": "APOLO - RUA MARIA JOSÉ ARRUDA BARBOSA LT 02 QD 18 - ITABORAÍ",
+      "unitCode": "casa 07",
+      "inscricaoMunicipal": "206838-001",
+      "matricula": "54.771",
+      "caracteristica": "CASA",
+      "sheetN": "95",
+      "endereco": "RUA MARIA JOSE DE ARRUDA BARBOSA",
+      "bairro": "APOLO",
+      "cidade": "ITABORAI",
+      "numero": "270",
+      "complemento": "CASA 07",
+      "estado": "RJ"
+    },
+    {
+      "propertyId": 5,
+      "propertyName": "APOLO - RUA MARIA JOSÉ ARRUDA BARBOSA LT 02 QD 18 - ITABORAÍ",
+      "unitCode": "casa 08",
+      "inscricaoMunicipal": "206839-001",
+      "matricula": "54.772",
+      "caracteristica": "CASA",
+      "sheetN": "96",
+      "endereco": "RUA MARIA JOSE DE ARRUDA BARBOSA",
+      "bairro": "APOLO",
+      "cidade": "ITABORAI",
+      "numero": "270",
+      "complemento": "CASA 08",
+      "estado": "RJ"
+    }
+  ],
+  "patrimonioProperties": [
+    {
+      "propertyId": 100,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua Santos Dumont — Monte Alto — Arraial Do Cabo",
+      "street": "RUA SANTOS DUMONT",
+      "neighborhood": "MONTE ALTO",
+      "city": "ARRAIAL DO CABO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "LOTE 16 QUADRA 08",
+          "inscricaoMunicipal": "1393346",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "1",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "1"
+      ],
+      "inscricaoTerreno": "1393346"
+    },
+    {
+      "propertyId": 101,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua Antonio Feliciano De Almeida, 465 — Passagem — Cabo Frio",
+      "street": "RUA ANTONIO FELICIANO DE ALMEIDA, 465",
+      "neighborhood": "PASSAGEM",
+      "city": "CABO FRIO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "APT 204",
+          "inscricaoMunicipal": "1000710",
+          "matricula": "",
+          "caracteristica": "APARTAMENTO",
+          "sheetN": "2",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "2"
+      ]
+    },
+    {
+      "propertyId": 102,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua 9 — São José Imassaí — Marica",
+      "street": "RUA 9",
+      "neighborhood": "SÃO JOSÉ IMASSAÍ",
+      "city": "MARICA",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "LOTE 27 QUADRA 06",
+          "inscricaoMunicipal": "82455",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "3",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "3"
+      ],
+      "inscricaoTerreno": "82455"
+    },
+    {
+      "propertyId": 103,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua Dos Cajueiros — Cajueiros — Marica",
+      "street": "RUA DOS CAJUEIROS",
+      "neighborhood": "CAJUEIROS",
+      "city": "MARICA",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "LOTE 10 QUADRA 1",
+          "inscricaoMunicipal": "75947",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "5",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "5"
+      ],
+      "inscricaoTerreno": "75947"
+    },
+    {
+      "propertyId": 104,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua Ator Paulo Gustavo, 398 — Icarai — Niteroi",
+      "street": "RUA ATOR PAULO GUSTAVO, 398",
+      "neighborhood": "ICARAI",
+      "city": "NITEROI",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "APT 202",
+          "inscricaoMunicipal": "",
+          "matricula": "",
+          "caracteristica": "APARTAMENTO",
+          "sheetN": "7",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "7"
+      ]
+    },
+    {
+      "propertyId": 105,
+      "inventoryKind": "patrimonio",
+      "officialName": "Apartamento Salvatori — Centro — São Gonçalo",
+      "street": "APARTAMENTO SALVATORI",
+      "neighborhood": "CENTRO",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "APARTAMENTO",
+          "inscricaoMunicipal": "",
+          "matricula": "",
+          "caracteristica": "APARTAMENTO",
+          "sheetN": "8",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "8"
+      ]
+    },
+    {
+      "propertyId": 106,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua Floriano Peixoto, 2610 — Covanca — São Gonçalo",
+      "street": "RUA FLORIANO PEIXOTO, 2610",
+      "neighborhood": "COVANCA",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "LOJA",
+          "inscricaoMunicipal": "61753000",
+          "matricula": "",
+          "caracteristica": "LOJA",
+          "sheetN": "9",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "9"
+      ]
+    },
+    {
+      "propertyId": 107,
+      "inventoryKind": "patrimonio",
+      "officialName": "Lojas Principal Boa Vista Ed. Cauã, 14 — Boa Vista — São Gonçalo",
+      "street": "LOJAS PRINCIPAL BOA VISTA ED. CAUÃ, 14",
+      "neighborhood": "BOA VISTA",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "LOJA 01",
+          "inscricaoMunicipal": "24412001",
+          "matricula": "",
+          "caracteristica": "LOJA",
+          "sheetN": "10",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        },
+        {
+          "unitCode": "LOJA 02",
+          "inscricaoMunicipal": "24412002",
+          "matricula": "",
+          "caracteristica": "LOJA",
+          "sheetN": "11",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "10",
+        "11"
+      ]
+    },
+    {
+      "propertyId": 108,
+      "inventoryKind": "patrimonio",
+      "officialName": "Sala Centro Sg (Jf Marques) — Centro — São Gonçalo",
+      "street": "SALA CENTRO SG (JF MARQUES)",
+      "neighborhood": "CENTRO",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "SALA",
+          "inscricaoMunicipal": "166990000",
+          "matricula": "",
+          "caracteristica": "SALA",
+          "sheetN": "12",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "12"
+      ]
+    },
+    {
+      "propertyId": 109,
+      "inventoryKind": "patrimonio",
+      "officialName": "Sala Âlcantara  (Escritorio) — Alcantara — São Gonçalo",
+      "street": "SALA ÂLCANTARA  (ESCRITORIO)",
+      "neighborhood": "ALCANTARA",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "SALA",
+          "inscricaoMunicipal": "75675007",
+          "matricula": "",
+          "caracteristica": "SALA",
+          "sheetN": "13",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "13"
+      ]
+    },
+    {
+      "propertyId": 110,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua Alberto Santos Lima — Boaçu — São Gonçalo",
+      "street": "RUA ALBERTO SANTOS LIMA",
+      "neighborhood": "BOAÇU",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "LOTE 386",
+          "inscricaoMunicipal": "303338000",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "14",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "14"
+      ],
+      "inscricaoTerreno": "303338000"
+    },
+    {
+      "propertyId": 111,
+      "inventoryKind": "patrimonio",
+      "officialName": "Depósito E Escritório Boaçu — Boa Vista — São Gonçalo",
+      "street": "DEPÓSITO E ESCRITÓRIO BOAÇU",
+      "neighborhood": "BOA VISTA",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "TERRENO",
+          "inscricaoMunicipal": "167657000",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "15",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "15"
+      ],
+      "inscricaoTerreno": "167657000"
+    },
+    {
+      "propertyId": 112,
+      "inventoryKind": "patrimonio",
+      "officialName": "Terreno Vista Alegre — Vista Alegre — São Gonçalo",
+      "street": "TERRENO VISTA ALEGRE",
+      "neighborhood": "VISTA ALEGRE",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "TERRENO",
+          "inscricaoMunicipal": "800494000",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "16",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "16"
+      ],
+      "inscricaoTerreno": "800494000"
+    },
+    {
+      "propertyId": 113,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua Nilo Peçanha, 918 — Nova Cidade — São Gonçalo",
+      "street": "RUA NILO PEÇANHA, 918",
+      "neighborhood": "NOVA CIDADE",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "TERRENO",
+          "inscricaoMunicipal": "14481000",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "17",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "17"
+      ],
+      "inscricaoTerreno": "14481000"
+    },
+    {
+      "propertyId": 114,
+      "inventoryKind": "patrimonio",
+      "officialName": "Área Jardim Catarina Com Gilmar/Evandro — Jardim Catarina — São Gonçalo",
+      "street": "ÁREA JARDIM CATARINA COM GILMAR/EVANDRO",
+      "neighborhood": "JARDIM CATARINA",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "TERRENO",
+          "inscricaoMunicipal": "",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "18",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "18"
+      ],
+      "inscricaoTerreno": ""
+    },
+    {
+      "propertyId": 115,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua Capitão Juvenal Figueiredo — Tribobó — São Gonçalo",
+      "street": "RUA CAPITÃO JUVENAL FIGUEIREDO",
+      "neighborhood": "TRIBOBÓ",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "TERRENO",
+          "inscricaoMunicipal": "825756001",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "19",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "19"
+      ],
+      "inscricaoTerreno": "825756001"
+    },
+    {
+      "propertyId": 116,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua Monteiro Lobato, 126 — Estrela Do Norte — São Gonçalo",
+      "street": "RUA MONTEIRO LOBATO, 126",
+      "neighborhood": "ESTRELA DO NORTE",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "CASA 2",
+          "inscricaoMunicipal": "148212000",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "20",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "20"
+      ],
+      "inscricaoTerreno": "148212000"
+    },
+    {
+      "propertyId": 117,
+      "inventoryKind": "patrimonio",
+      "officialName": "Avenida Presidente Roosevelt — Marambaia — São Gonçalo",
+      "street": "AVENIDA PRESIDENTE ROOSEVELT",
+      "neighborhood": "MARAMBAIA",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "TERRENO",
+          "inscricaoMunicipal": "395941000",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "21",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        },
+        {
+          "unitCode": "TERRENO (2)",
+          "inscricaoMunicipal": "395932000",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "22",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "21",
+        "22"
+      ]
+    },
+    {
+      "propertyId": 118,
+      "inventoryKind": "patrimonio",
+      "officialName": "Exdicionário Ari Rauen — Capote — São Gonçalo",
+      "street": "EXDICIONÁRIO ARI RAUEN",
+      "neighborhood": "CAPOTE",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "LOTE 05 QUADRA 16",
+          "inscricaoMunicipal": "379272000",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "23",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "23"
+      ],
+      "inscricaoTerreno": "379272000"
+    },
+    {
+      "propertyId": 119,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua Abilio Jose De Mattos, 1168 — Porto Da Pedra — São Gonçalo",
+      "street": "RUA ABILIO JOSE DE MATTOS, 1168",
+      "neighborhood": "PORTO DA PEDRA",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "TERRENO",
+          "inscricaoMunicipal": "19436000",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "24",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "24"
+      ],
+      "inscricaoTerreno": "19436000"
+    },
+    {
+      "propertyId": 120,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua Jaime De Moura, 394 — Porto Da Pedra — São Gonçalo",
+      "street": "RUA JAIME DE MOURA, 394",
+      "neighborhood": "PORTO DA PEDRA",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "GALPÃO",
+          "inscricaoMunicipal": "23766000",
+          "matricula": "",
+          "caracteristica": "GALPÃO",
+          "sheetN": "25",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "25"
+      ]
+    },
+    {
+      "propertyId": 121,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua Jaime De Moura, 347 — Porto Da Pedra — São Gonçalo",
+      "street": "RUA JAIME DE MOURA, 347",
+      "neighborhood": "PORTO DA PEDRA",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "CASA",
+          "inscricaoMunicipal": "23762000",
+          "matricula": "",
+          "caracteristica": "CASA",
+          "sheetN": "26",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        },
+        {
+          "unitCode": "CASA 01",
+          "inscricaoMunicipal": "507222000",
+          "matricula": "",
+          "caracteristica": "CASA",
+          "sheetN": "29",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        },
+        {
+          "unitCode": "CASA 02",
+          "inscricaoMunicipal": "23762001",
+          "matricula": "",
+          "caracteristica": "CASA",
+          "sheetN": "30",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "26",
+        "29",
+        "30"
+      ]
+    },
+    {
+      "propertyId": 122,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua Jaime De Moura, 396 — Porto Da Pedra — São Gonçalo",
+      "street": "RUA JAIME DE MOURA, 396",
+      "neighborhood": "PORTO DA PEDRA",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "CASA 01",
+          "inscricaoMunicipal": "75335000",
+          "matricula": "",
+          "caracteristica": "CASA",
+          "sheetN": "27",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        },
+        {
+          "unitCode": "CASA 02",
+          "inscricaoMunicipal": "507231000",
+          "matricula": "",
+          "caracteristica": "CASA",
+          "sheetN": "28",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        },
+        {
+          "unitCode": "CASA 03",
+          "inscricaoMunicipal": "23766003",
+          "matricula": "",
+          "caracteristica": "CASA",
+          "sheetN": "31",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        },
+        {
+          "unitCode": "CASA 04",
+          "inscricaoMunicipal": "507233000",
+          "matricula": "",
+          "caracteristica": "CASA",
+          "sheetN": "32",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "27",
+        "28",
+        "31",
+        "32"
+      ]
+    },
+    {
+      "propertyId": 123,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua Macabu, 28 — Boa Vista — São Gonçalo",
+      "street": "RUA MACABU, 28",
+      "neighborhood": "BOA VISTA",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "TERRENO",
+          "inscricaoMunicipal": "501889000",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "33",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "33"
+      ],
+      "inscricaoTerreno": "501889000"
+    },
+    {
+      "propertyId": 124,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua Orlando Mota S/N E Lote 41, S/N — Rocha — São Gonçalo",
+      "street": "RUA ORLANDO MOTA S/N E LOTE 41, S/N",
+      "neighborhood": "ROCHA",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "LOTE 42",
+          "inscricaoMunicipal": "972123000",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "34",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        },
+        {
+          "unitCode": "LOTE 41",
+          "inscricaoMunicipal": "518614000",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "35",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "34",
+        "35"
+      ]
+    },
+    {
+      "propertyId": 125,
+      "inventoryKind": "patrimonio",
+      "officialName": "Rua Tenente Guarany — Estrela Do Norte — São Gonçalo",
+      "street": "RUA TENENTE GUARANY",
+      "neighborhood": "ESTRELA DO NORTE",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — relação IPTU mensal BF Marques. Valores de IPTU a preencher.",
+      "units": [
+        {
+          "unitCode": "FUNDOS",
+          "inscricaoMunicipal": "FRAÇÃO RESERVADA",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "36",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "36"
+      ],
+      "inscricaoTerreno": "FRAÇÃO RESERVADA"
+    },
+    {
+      "propertyId": 126,
+      "inventoryKind": "patrimonio",
+      "officialName": "Várzea das Moças, 351 — São Gonçalo",
+      "street": "(endereço incompleto na planilha), 351",
+      "neighborhood": "VARZEA DAS MOÇAS",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Patrimônio — endereço incompleto na relação IPTU. Completar manualmente.",
+      "units": [
+        {
+          "unitCode": "TERRENO",
+          "inscricaoMunicipal": "",
+          "matricula": "",
+          "caracteristica": "TERRENO",
+          "sheetN": "",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        ""
+      ],
+      "inscricaoTerreno": ""
+    },
+    {
+      "propertyId": 127,
+      "inventoryKind": "patrimonio",
+      "officialName": "Laranjal — lote inscrição inativa (Jussara 178)",
+      "street": "RUA JUSSARA, 178",
+      "neighborhood": "LARANJAL",
+      "city": "SÃO GONÇALO",
+      "occupancy": "vago",
+      "inSales": false,
+      "notes": "Lote/inscrição inativa do Laranjal (Rua Jussara 178). Preferir ficha do empreendimento 4; mantido para histórico IPTU.",
+      "units": [
+        {
+          "unitCode": "LOTE 12 QUADRA 18",
+          "inscricaoMunicipal": "802598000",
+          "matricula": "",
+          "caracteristica": "",
+          "sheetN": "37",
+          "occupancy": "vago",
+          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
+        }
+      ],
+      "sheetNs": [
+        "37"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "n": "39",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "estado": "",
+      "numero": "",
+      "complemento": "",
+      "caracteristica": "",
+      "inscricao": "",
+      "matricula": "",
+      "data_venda": "",
+      "inicio_contrato": "",
+      "fim_contrato": ""
+    },
+    {
+      "n": "40",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "estado": "",
+      "numero": "",
+      "complemento": "",
+      "caracteristica": "",
+      "inscricao": "",
+      "matricula": "",
+      "data_venda": "",
+      "inicio_contrato": "",
+      "fim_contrato": ""
+    },
+    {
+      "n": "41",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "estado": "",
+      "numero": "",
+      "complemento": "",
+      "caracteristica": "",
+      "inscricao": "",
+      "matricula": "",
+      "data_venda": "",
+      "inicio_contrato": "",
+      "fim_contrato": ""
+    },
+    {
+      "n": "42",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "estado": "",
+      "numero": "",
+      "complemento": "",
+      "caracteristica": "",
+      "inscricao": "",
+      "matricula": "",
+      "data_venda": "",
+      "inicio_contrato": "",
+      "fim_contrato": ""
+    },
+    {
+      "n": "",
+      "endereco": "QUITADO",
+      "bairro": "",
+      "cidade": "",
+      "estado": "",
+      "numero": "",
+      "complemento": "",
+      "caracteristica": "",
+      "inscricao": "",
+      "matricula": "",
+      "data_venda": "",
+      "inicio_contrato": "",
+      "fim_contrato": "",
+      "_note": "marcado quitado/pessoal"
+    },
+    {
+      "n": "",
+      "endereco": "SALA JF MARQUES",
+      "bairro": "",
+      "cidade": "",
+      "estado": "",
+      "numero": "",
+      "complemento": "",
+      "caracteristica": "",
+      "inscricao": "",
+      "matricula": "",
+      "data_venda": "",
+      "inicio_contrato": "",
+      "fim_contrato": "",
+      "_note": "marcado quitado/pessoal"
+    },
+    {
+      "n": "",
+      "endereco": "APARTAMENTO BRUNO",
+      "bairro": "",
+      "cidade": "",
+      "estado": "",
+      "numero": "",
+      "complemento": "",
+      "caracteristica": "",
+      "inscricao": "",
+      "matricula": "",
+      "data_venda": "",
+      "inicio_contrato": "",
+      "fim_contrato": "",
+      "_note": "marcado quitado/pessoal"
+    },
+    {
+      "n": "",
+      "endereco": "APARTAMENTO ROSANA",
+      "bairro": "",
+      "cidade": "",
+      "estado": "",
+      "numero": "",
+      "complemento": "",
+      "caracteristica": "",
+      "inscricao": "",
+      "matricula": "",
+      "data_venda": "",
+      "inicio_contrato": "",
+      "fim_contrato": "",
+      "_note": "marcado quitado/pessoal"
+    },
+    {
+      "n": "",
+      "endereco": "QUITADO",
+      "bairro": "",
+      "cidade": "",
+      "estado": "",
+      "numero": "",
+      "complemento": "",
+      "caracteristica": "",
+      "inscricao": "",
+      "matricula": "",
+      "data_venda": "",
+      "inicio_contrato": "",
+      "fim_contrato": "",
+      "_note": "marcado quitado/pessoal"
+    }
+  ]
+}

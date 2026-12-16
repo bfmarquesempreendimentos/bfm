@@ -254,6 +254,7 @@ function adminRow(id, d) {
     unitCode: d.unitCode || '',
     matricula: d.matricula || '',
     inscricaoMunicipal: d.inscricaoMunicipal || '',
+    iptuMonthlyAmount: d.iptuMonthlyAmount == null ? '' : d.iptuMonthlyAmount,
     salePrice: d.salePrice == null ? '' : d.salePrice,
     appraiser: d.appraiser || '',
     engineeringValue: d.engineeringValue == null ? '' : d.engineeringValue,
@@ -1277,6 +1278,11 @@ async function adminUnitEngineeringHttp(req, res) {
         unitCode: unitCode,
         matricula: String(body.matricula != null ? body.matricula : (old.matricula || '')).trim().slice(0, 40),
         inscricaoMunicipal: String(body.inscricaoMunicipal != null ? body.inscricaoMunicipal : (old.inscricaoMunicipal || '')).trim().slice(0, 60),
+        iptuMonthlyAmount: body.iptuMonthlyAmount != null && body.iptuMonthlyAmount !== ''
+          ? parseSalePrice(body.iptuMonthlyAmount)
+          : (body.iptuMonthlyAmount === '' || body.iptuMonthlyAmount === null
+            ? ''
+            : (old.iptuMonthlyAmount != null ? old.iptuMonthlyAmount : '')),
         salePrice: body.salePrice != null && body.salePrice !== '' ? parseSalePrice(body.salePrice) : (old.salePrice != null ? old.salePrice : ''),
         appraiser: (function() {
           var a = String(body.appraiser != null ? body.appraiser : (old.appraiser || '')).trim().slice(0, 120);
