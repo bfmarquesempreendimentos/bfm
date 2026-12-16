@@ -1643,31 +1643,6 @@
         ""
       ],
       "inscricaoTerreno": ""
-    },
-    {
-      "propertyId": 127,
-      "inventoryKind": "patrimonio",
-      "officialName": "Laranjal — lote inscrição inativa (Jussara 178)",
-      "street": "RUA JUSSARA, 178",
-      "neighborhood": "LARANJAL",
-      "city": "SÃO GONÇALO",
-      "occupancy": "vago",
-      "inSales": false,
-      "notes": "Lote/inscrição inativa do Laranjal (Rua Jussara 178). Preferir ficha do empreendimento 4; mantido para histórico IPTU.",
-      "units": [
-        {
-          "unitCode": "LOTE 12 QUADRA 18",
-          "inscricaoMunicipal": "802598000",
-          "matricula": "",
-          "caracteristica": "",
-          "sheetN": "37",
-          "occupancy": "vago",
-          "notes": "Importado da relação IPTU BF Marques (dez/2026). Valor mensal do IPTU pendente."
-        }
-      ],
-      "sheetNs": [
-        "37"
-      ]
     }
   ],
   "skipped": [
@@ -1811,5 +1786,6 @@
       "fim_contrato": "",
       "_note": "marcado quitado/pessoal"
     }
-  ]
+  ],
+  "notesExtra": " Lote Jussara inscrição inativa 802598000 fica na ficha do empreendimento 4 (não criar patrimônio 127)."
 }
