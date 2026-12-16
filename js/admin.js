@@ -1150,6 +1150,17 @@ function showSection(sectionId) {
                 loadEvidenceRadar();
             }
             break;
+        case 'rentals':
+            if (typeof adminEnsureRentalsModule === 'function') {
+                adminEnsureRentalsModule().then(function() {
+                    if (typeof loadRentalsAdmin === 'function') loadRentalsAdmin();
+                }).catch(function() {
+                    if (typeof loadRentalsAdmin === 'function') loadRentalsAdmin();
+                });
+            } else if (typeof loadRentalsAdmin === 'function') {
+                loadRentalsAdmin();
+            }
+            break;
         case 'analytics':
             if (typeof adminEnsureAnalyticsModule === 'function') {
                 adminEnsureAnalyticsModule().then(function() {
@@ -1733,17 +1744,24 @@ function loadExpiringReservations() {
 
 // Load properties data
 function showPropertiesTab(tab) {
+    tab = tab || 'list';
     var list = document.getElementById('propertiesListPanel');
+    var units = document.getElementById('propertiesUnitsPanel');
     var filters = document.querySelector('#properties .admin-filters');
+    var kindChips = document.querySelector('#properties .admin-kind-chips');
     var docs = document.getElementById('propertiesDocsPanel');
-    var isDocs = tab === 'docs';
     var advanced = document.querySelector('#properties .admin-advanced-tools');
-    if (list) list.hidden = isDocs;
-    if (filters) filters.hidden = isDocs;
-    if (advanced) advanced.hidden = isDocs;
+    var isDocs = tab === 'docs';
+    var isUnits = tab === 'units';
+    var isList = !isDocs && !isUnits;
+    if (list) list.hidden = !isList;
+    if (units) units.hidden = !isUnits;
+    if (filters) filters.hidden = !isList;
+    if (kindChips) kindChips.hidden = isDocs;
+    if (advanced) advanced.hidden = !isList;
     if (docs) docs.hidden = !isDocs;
     document.querySelectorAll('#properties .admin-section-tab').forEach(function(btn) {
-        btn.classList.toggle('is-active', btn.getAttribute('data-prop-tab') === (isDocs ? 'docs' : 'list'));
+        btn.classList.toggle('is-active', btn.getAttribute('data-prop-tab') === tab);
     });
     if (isDocs) {
         var startEng = function() {
@@ -1753,6 +1771,16 @@ function showPropertiesTab(tab) {
             adminEnsureEngineeringModule().then(startEng).catch(startEng);
         } else {
             startEng();
+        }
+    }
+    if (isUnits) {
+        var startUnits = function() {
+            if (typeof loadPortfolioUnitsView === 'function') loadPortfolioUnitsView();
+        };
+        if (typeof adminEnsurePortfolioUnitsModule === 'function') {
+            adminEnsurePortfolioUnitsModule().then(startUnits).catch(startUnits);
+        } else {
+            startUnits();
         }
     }
 }

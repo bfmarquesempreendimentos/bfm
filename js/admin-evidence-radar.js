@@ -95,12 +95,12 @@
     }
 
     function renderRows(items) {
-        var tbody = document.getElementById('erTableBody');
+        var cards = document.getElementById('erCards');
         var empty = document.getElementById('erEmpty');
         var summary = document.getElementById('erSummary');
-        if (!tbody) return;
+        if (!cards) return;
         if (!items.length) {
-            tbody.innerHTML = '';
+            cards.innerHTML = '';
             if (empty) empty.hidden = false;
             if (summary) summary.textContent = 'Nenhuma evidência neste filtro.';
             return;
@@ -109,40 +109,36 @@
         if (summary) {
             summary.textContent = items.length + ' evidência(s) · ordenadas pela data da matéria';
         }
-        var rows = items.map(function(it) {
+        cards.innerHTML = items.map(function(it) {
             var types = (it.eventTypes || []).map(function(t) {
                 return '<span class="er-tag">' + esc(EVENT_LABELS[t] || t) + '</span>';
-            }).join(' ');
+            }).join('');
             var props = (it.matchedPropertyIds || []).map(function(id) {
                 return '<span class="er-tag er-tag--prop">' + esc(propertyName(id)) + '</span>';
-            }).join(' ');
+            }).join('');
             var repairs = (it.relatedRepairIds || []).length
-                ? '<span class="er-tag er-tag--repair">' + (it.relatedRepairIds.length) + ' reparo(s) correlacionado(s)</span>'
-                : '<span class="er-muted">—</span>';
+                ? '<span class="er-tag er-tag--repair">' + (it.relatedRepairIds.length) + ' reparo(s)</span>'
+                : '';
             var regions = [].concat(it.matchedNeighborhoods || [], it.regions || []).filter(Boolean);
             regions = regions.filter(function(v, i, a) { return a.indexOf(v) === i; }).slice(0, 6).join(', ');
-            return '<tr>' +
-                '<td><div class="er-title">' + esc(it.title) + '</div>' +
-                '<div class="er-snippet">' + esc(it.snippet || '') + '</div></td>' +
-                '<td>' + esc(SOURCE_LABELS[it.source] || it.source || '—') + '</td>' +
-                '<td>' + esc(fmtDate(it.publishedAt || it.collectedAt)) + '</td>' +
-                '<td>' + types + '</td>' +
-                '<td>' + esc(regions || 'RJ / geral') + '<div class="er-props">' + props + '</div></td>' +
-                '<td>' + repairs + '</td>' +
-                '<td><strong>' + esc(it.relevanceScore != null ? it.relevanceScore : '—') + '</strong></td>' +
-                '<td class="er-actions">' +
+            return '<article class="er-card">' +
+                '<div class="er-card-head">' +
+                '<div class="er-title">' + esc(it.title) + '</div>' +
+                '<div class="er-card-meta">' + esc(SOURCE_LABELS[it.source] || it.source || '—') +
+                ' · ' + esc(fmtDate(it.publishedAt || it.collectedAt)) +
+                ' · score ' + esc(it.relevanceScore != null ? it.relevanceScore : '—') + '</div>' +
+                '</div>' +
+                (it.snippet ? '<p class="er-snippet">' + esc(it.snippet) + '</p>' : '') +
+                '<div class="er-card-tags">' + types + props + repairs + '</div>' +
+                '<div class="er-card-foot">' +
+                '<span class="er-muted">' + esc(regions || 'RJ / geral') + '</span>' +
+                '<span class="er-actions">' +
                 '<a class="btn btn-secondary btn-sm" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">Abrir</a> ' +
                 (it.archiveUrl
                     ? '<a class="btn btn-secondary btn-sm" href="' + esc(it.archiveUrl) + '" target="_blank" rel="noopener noreferrer">Arquivo</a>'
                     : '') +
-                '</td>' +
-                '</tr>';
-        });
-        if (typeof adminRenderHtmlChunks === 'function') {
-            adminRenderHtmlChunks(tbody, rows, 25);
-        } else {
-            tbody.innerHTML = rows.join('');
-        }
+                '</span></div></article>';
+        }).join('');
     }
 
     async function loadEvidenceRadar(opts) {

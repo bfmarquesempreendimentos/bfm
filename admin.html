@@ -17,7 +17,7 @@
     })();
     </script>
     <link rel="stylesheet" href="styles/main.css?v=37">
-    <link rel="stylesheet" href="styles/admin.css?v=57">
+    <link rel="stylesheet" href="styles/admin.css?v=58">
     <link rel="stylesheet" href="styles/admin-finance.css?v=2">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -123,6 +123,12 @@
                         <a href="#legal" onclick="showSection('legal'); closeAdminSidebar();">
                             <i class="fas fa-gavel" aria-hidden="true"></i>
                             <span>Jurídico</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#rentals" onclick="showSection('rentals'); closeAdminSidebar();">
+                            <i class="fas fa-key" aria-hidden="true"></i>
+                            <span>Aluguéis</span>
                         </a>
                     </li>
                 </ul>
@@ -398,7 +404,8 @@
             </details>
 
             <div class="admin-section-tabs" role="tablist">
-                <button type="button" class="admin-section-tab is-active" data-prop-tab="list" onclick="showPropertiesTab('list')">Lista</button>
+                <button type="button" class="admin-section-tab is-active" data-prop-tab="list" onclick="showPropertiesTab('list')">Empreendimentos</button>
+                <button type="button" class="admin-section-tab" data-prop-tab="units" onclick="showPropertiesTab('units')">Unidades</button>
                 <button type="button" class="admin-section-tab" data-prop-tab="docs" onclick="showPropertiesTab('docs')">Fichas</button>
             </div>
 
@@ -453,6 +460,40 @@
                         <!-- Property rows will be loaded here -->
                     </tbody>
                 </table>
+            </div>
+
+            <div id="propertiesUnitsPanel" class="properties-units-panel" hidden>
+                <div class="content-card">
+                    <h3 style="margin-top:0;">Todas as unidades</h3>
+                    <p class="section-subtitle">Visão por unidade (não por prédio). Clique no cabeçalho para filtrar por status ou situação.</p>
+                    <div class="brr-toolbar er-toolbar" id="puToolbar">
+                        <label>Buscar
+                            <input type="search" id="puSearch" placeholder="Unidade, matrícula, empreendimento" onkeydown="if(event.key==='Enter')loadPortfolioUnitsView()">
+                        </label>
+                        <label>Status venda
+                            <select id="puSaleStatus" onchange="loadPortfolioUnitsView()">
+                                <option value="">Todos</option>
+                                <option value="disponivel">Disponível</option>
+                                <option value="reservado">Reservado</option>
+                                <option value="assinado">Assinado</option>
+                            </select>
+                        </label>
+                        <label>Situação
+                            <select id="puOccupancy" onchange="loadPortfolioUnitsView()">
+                                <option value="">Todas</option>
+                                <option value="venda">À venda</option>
+                                <option value="alugado">Alugada</option>
+                                <option value="vago">Parada / vaga</option>
+                                <option value="uso_proprio">Uso próprio</option>
+                            </select>
+                        </label>
+                        <button type="button" class="btn btn-secondary" onclick="loadPortfolioUnitsView()">
+                            <i class="fas fa-sync-alt" aria-hidden="true"></i> Atualizar
+                        </button>
+                    </div>
+                    <p id="puSummary" class="brr-summary">Carregando unidades…</p>
+                    <div id="puCards" class="pu-cards"></div>
+                </div>
             </div>
 
             <div id="propertiesDocsPanel" class="properties-docs-panel" hidden>
@@ -582,7 +623,7 @@
 
                 <div class="content-card">
                     <h3 style="margin-top:0;">Ficha das unidades</h3>
-                    <p class="form-hint">O nome da unidade é o mesmo das reservas e da vitrine. Clique na coluna para ordenar (validade = o que vence primeiro). Clique na linha para abrir a ficha ao lado.</p>
+                    <p class="form-hint">O nome da unidade é o mesmo das reservas e da vitrine. Clique na coluna para ordenar (validade = o que vence primeiro). Clique na linha para abrir a ficha em painel amplo.</p>
                     <div class="ue-units-toolbar">
                         <button type="button" class="btn btn-secondary btn-sm" onclick="applyCaixaEmailLaudos()">Aplicar laudos do e-mail Caixa (13/11)</button>
                         <label class="ue-units-search">Buscar
@@ -1402,6 +1443,40 @@
             </div>
         </section>
 
+        <section id="rentals" class="admin-section">
+            <div class="section-header">
+                <div class="section-header-main">
+                    <h2>Aluguéis</h2>
+                    <p class="section-subtitle">Imóveis alugados, parados ou de uso próprio — separados da vitrine de venda.</p>
+                </div>
+                <div class="header-actions">
+                    <button type="button" class="btn btn-secondary" onclick="loadRentalsAdmin()">
+                        <i class="fas fa-sync-alt" aria-hidden="true"></i> Atualizar
+                    </button>
+                </div>
+            </div>
+            <div class="admin-kind-chips" role="tablist" aria-label="Filtro de aluguéis">
+                <button type="button" class="admin-kind-chip is-active" data-rent-filter="" onclick="filterRentalsAdmin('')">Todos</button>
+                <button type="button" class="admin-kind-chip" data-rent-filter="alugado" onclick="filterRentalsAdmin('alugado')">Alugados</button>
+                <button type="button" class="admin-kind-chip" data-rent-filter="vago" onclick="filterRentalsAdmin('vago')">Parados</button>
+                <button type="button" class="admin-kind-chip" data-rent-filter="uso_proprio" onclick="filterRentalsAdmin('uso_proprio')">Uso próprio</button>
+            </div>
+            <div class="content-card">
+                <div class="brr-toolbar er-toolbar">
+                    <label>Buscar
+                        <input type="search" id="rentSearch" placeholder="Unidade, inquilino, matrícula, empreendimento" onkeydown="if(event.key==='Enter')loadRentalsAdmin()">
+                    </label>
+                    <label>Empreendimento
+                        <select id="rentProperty" onchange="loadRentalsAdmin()">
+                            <option value="">Todos</option>
+                        </select>
+                    </label>
+                </div>
+                <p id="rentSummary" class="brr-summary">Carregando aluguéis…</p>
+                <div id="rentCards" class="pu-cards"></div>
+            </div>
+        </section>
+
         <section id="legal" class="admin-section">
             <div class="section-header">
                 <div class="section-header-main">
@@ -1458,23 +1533,7 @@
                 <div id="erEmpty" class="er-empty" hidden>
                     <p>Nenhuma evidência ainda. A coleta automática roda sozinha; use <strong>Coletar agora</strong> para a primeira varredura.</p>
                 </div>
-                <div class="admin-table-container admin-table-container--elevated">
-                    <table class="admin-table" id="erTable">
-                        <thead>
-                            <tr>
-                                <th>Matéria</th>
-                                <th>Fonte</th>
-                                <th>Data</th>
-                                <th>Tipo</th>
-                                <th>Região / imóveis</th>
-                                <th>Reparos</th>
-                                <th>Score</th>
-                                <th>Links</th>
-                            </tr>
-                        </thead>
-                        <tbody id="erTableBody"></tbody>
-                    </table>
-                </div>
+                <div id="erCards" class="er-cards" aria-live="polite"></div>
             </div>
         </section>
 
@@ -2099,6 +2158,9 @@
                                 <option value="uso_proprio">Uso próprio</option>
                             </select>
                         </label>
+                        <label>Entrega das chaves
+                            <input type="date" id="ueKeysHandoverDate" title="Data da entrega das chaves ao comprador ou inquilino">
+                        </label>
                         <label>Preço (vitrine)
                             <input type="text" id="ueSalePrice" placeholder="R$ 160.000,00" inputmode="decimal" onblur="if (typeof formatUeMoneyField === 'function') formatUeMoneyField('ueSalePrice')">
                         </label>
@@ -2564,7 +2626,7 @@
     <script src="js/whatsapp-leads.js?v=35"></script>
     <script src="js/admin-boletos.js?v=36"></script>
     <script src="js/fcm-push.js?v=2"></script>
-    <script src="js/admin-lazy-load.js?v=2"></script>
-    <script src="js/admin.js?v=57"></script>
+    <script src="js/admin-lazy-load.js?v=3"></script>
+    <script src="js/admin.js?v=58"></script>
 </body>
 </html>

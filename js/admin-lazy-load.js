@@ -61,11 +61,11 @@
         return adminEnsureDashboardCharts()
             .then(function() { return adminLoadScriptOnce('js/admin-reports.js?v=5'); })
             .then(function() { return adminLoadScriptOnce('js/admin-broker-reservations-report.js?v=4'); })
-            .then(function() { return adminLoadScriptOnce('js/admin-unit-engineering.js?v=29'); });
+            .then(function() { return adminLoadScriptOnce('js/admin-unit-engineering.js?v=30'); });
     }
 
     function adminEnsureEngineeringModule() {
-        return adminLoadScriptOnce('js/admin-unit-engineering.js?v=29');
+        return adminLoadScriptOnce('js/admin-unit-engineering.js?v=30');
     }
 
     function adminEnsureRepairsModule() {
@@ -73,7 +73,15 @@
     }
 
     function adminEnsureLegalModule() {
-        return adminLoadScriptOnce('js/admin-evidence-radar.js?v=1');
+        return adminLoadScriptOnce('js/admin-evidence-radar.js?v=2');
+    }
+
+    function adminEnsurePortfolioUnitsModule() {
+        return adminLoadScriptOnce('js/admin-portfolio-units.js?v=1');
+    }
+
+    function adminEnsureRentalsModule() {
+        return adminEnsurePortfolioUnitsModule();
     }
 
     /** Renderiza linhas grandes em fatias (evita congelar o main thread). */
@@ -109,5 +117,7 @@
     window.adminEnsureEngineeringModule = adminEnsureEngineeringModule;
     window.adminEnsureRepairsModule = adminEnsureRepairsModule;
     window.adminEnsureLegalModule = adminEnsureLegalModule;
+    window.adminEnsurePortfolioUnitsModule = adminEnsurePortfolioUnitsModule;
+    window.adminEnsureRentalsModule = adminEnsureRentalsModule;
     window.adminRenderHtmlChunks = adminRenderHtmlChunks;
 })();

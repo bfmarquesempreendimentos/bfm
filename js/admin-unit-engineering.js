@@ -1256,6 +1256,7 @@
         set('ueMatricula', r ? r.matricula : '');
         set('ueInscricao', r ? r.inscricaoMunicipal : '');
         set('ueOccupancy', r ? (r.occupancy || '') : '');
+        set('ueKeysHandoverDate', r ? (r.keysHandoverDate || '') : '');
         set('ueLeaseTenant', r ? (r.leaseTenant || '') : '');
         set('ueLeaseDoc', r ? (r.leaseDoc || '') : '');
         set('ueLeasePhone', r ? (r.leasePhone || '') : '');
@@ -2091,6 +2092,9 @@
             matricula: document.getElementById('ueMatricula').value,
             inscricaoMunicipal: document.getElementById('ueInscricao').value,
             occupancy: document.getElementById('ueOccupancy') ? document.getElementById('ueOccupancy').value : '',
+            keysHandoverDate: document.getElementById('ueKeysHandoverDate')
+                ? document.getElementById('ueKeysHandoverDate').value
+                : '',
             leaseTenant: valLease('ueLeaseTenant'),
             leaseDoc: valLease('ueLeaseDoc'),
             leasePhone: valLease('ueLeasePhone'),
@@ -2304,6 +2308,7 @@
 
     if (typeof window !== 'undefined') {
         window.loadUnitEngineeringAdmin = loadUnitEngineeringAdmin;
+        window.openUnitDrawer = openUnitDrawer;
         window.saveUnitEngineering = saveUnitEngineering;
         window.saveBuildingDossier = saveBuildingDossier;
         window.filterPortfolioKind = filterPortfolioKind;

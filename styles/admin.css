@@ -1532,7 +1532,7 @@
 }
 .ue-drawer-panel {
     position: relative;
-    width: min(520px, 100%);
+    width: min(760px, 96vw);
     height: 100%;
     height: 100dvh;
     max-height: 100%;
@@ -4243,16 +4243,23 @@ tr.row-renewal-due { background: #fffbeb; }
 .sale-contract-readout p { margin: 0 0 6px; }
 .sale-contract-readout p:last-child { margin: 0; }
 
-/* Jurídico — Radar de evidências */
+/* Jurídico — Radar de evidências + Portfólio unidades/aluguéis */
 .er-intro p { margin: 0 0 10px; }
 .er-meta { color: var(--admin-text-muted); font-size: 0.92rem; }
-.er-toolbar { align-items: flex-end; }
-.er-toolbar label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
-.er-toolbar input[type="search"] {
-    min-width: 160px;
+.er-toolbar {
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+.er-toolbar label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; min-width: min(180px, 100%); }
+.er-toolbar input[type="search"],
+.er-toolbar select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 8px 10px;
     border: 1px solid var(--admin-border);
     border-radius: 8px;
+    box-sizing: border-box;
 }
 .er-status { margin: 8px 0; color: #1d4ed8; font-size: 0.9rem; }
 .er-empty {
@@ -4262,8 +4269,8 @@ tr.row-renewal-due { background: #fffbeb; }
     background: #f8fafc;
     margin-bottom: 12px;
 }
-.er-title { font-weight: 600; margin-bottom: 4px; }
-.er-snippet { color: var(--admin-text-muted); font-size: 0.82rem; line-height: 1.35; }
+.er-title { font-weight: 600; margin-bottom: 4px; word-break: break-word; }
+.er-snippet { color: var(--admin-text-muted); font-size: 0.82rem; line-height: 1.35; margin: 0 0 8px; }
 .er-tag {
     display: inline-block;
     margin: 2px 4px 2px 0;
@@ -4271,13 +4278,15 @@ tr.row-renewal-due { background: #fffbeb; }
     border-radius: 999px;
     background: #e2e8f0;
     font-size: 0.75rem;
-    white-space: nowrap;
 }
 .er-tag--prop { background: #dbeafe; color: #1e3a8a; }
 .er-tag--repair { background: #ffedd5; color: #9a3412; }
+.er-tag--occ { background: #fef3c7; color: #92400e; }
+.er-tag--sale-disponivel { background: #dcfce7; color: #166534; }
+.er-tag--sale-reservado { background: #ffedd5; color: #9a3412; }
+.er-tag--sale-assinado { background: #fee2e2; color: #991b1b; }
 .er-muted { color: var(--admin-text-muted); }
-.er-props { margin-top: 6px; }
-.er-actions { white-space: nowrap; }
+.er-actions { white-space: normal; }
 .er-actions .btn-sm { padding: 4px 8px; font-size: 0.78rem; }
 .btn-link {
     border: 0;
@@ -4287,5 +4296,62 @@ tr.row-renewal-due { background: #fffbeb; }
     font: inherit;
     cursor: pointer;
     text-decoration: underline;
+}
+
+#legal .content-card,
+#rentals .content-card,
+#properties .content-card {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+.er-cards,
+.pu-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 100%;
+}
+.er-card,
+.pu-card {
+    border: 1px solid var(--admin-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    background: #fff;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.er-card-head { margin-bottom: 6px; }
+.er-card-meta {
+    color: var(--admin-text-muted);
+    font-size: 0.82rem;
+    margin-top: 4px;
+}
+.er-card-tags { margin: 6px 0; }
+.er-card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+.pu-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.pu-prop { color: var(--admin-text-muted); font-size: 0.86rem; margin-top: 2px; }
+.pu-meta { font-size: 0.84rem; color: var(--admin-text-muted); margin-top: 4px; }
+.pu-actions { margin-top: 10px; }
+.pu-chips { display: flex; flex-wrap: wrap; gap: 2px; }
+
+/* Área principal: evita “descer tudo” só para achar a barra horizontal */
+.admin-main,
+.admin-main-inner,
+.admin-section.active {
+    max-width: 100%;
+    overflow-x: clip;
 }
 

@@ -273,6 +273,7 @@ function adminRow(id, d) {
     rgiDate: d.rgiDate || '',
     rgiHistory: Array.isArray(d.rgiHistory) ? d.rgiHistory : [],
     notes: d.notes || '',
+    keysHandoverDate: d.keysHandoverDate || '',
     occupancy: d.occupancy === 'alugado' || d.occupancy === 'vago' || d.occupancy === 'uso_proprio' || d.occupancy === 'venda' ? d.occupancy : '',
     leaseTenant: d.leaseTenant || '',
     leaseDoc: d.leaseDoc || '',
@@ -1303,6 +1304,9 @@ async function adminUnitEngineeringHttp(req, res) {
         rgiDate: rgiDate,
         rgiHistory: rgiHistory,
         notes: String(body.notes != null ? body.notes : (old.notes || '')).trim().slice(0, 500),
+        keysHandoverDate: body.keysHandoverDate != null
+          ? ymdOrEmpty(body.keysHandoverDate)
+          : (old.keysHandoverDate || ''),
         occupancy: (function() {
           var o = String(body.occupancy != null ? body.occupancy : (old.occupancy || '')).trim();
           return ({ venda: 1, alugado: 1, vago: 1, uso_proprio: 1 }[o]) ? o : (old.occupancy || '');
