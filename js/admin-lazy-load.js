@@ -72,6 +72,10 @@
         return adminLoadScriptOnce('js/admin-repairs.js?v=37');
     }
 
+    function adminEnsureLegalModule() {
+        return adminLoadScriptOnce('js/admin-evidence-radar.js?v=1');
+    }
+
     /** Renderiza linhas grandes em fatias (evita congelar o main thread). */
     function adminRenderHtmlChunks(tbody, htmlRows, chunkSize) {
         if (!tbody || !htmlRows || !htmlRows.length) return;
@@ -104,5 +108,6 @@
     window.adminEnsureReportsModule = adminEnsureReportsModule;
     window.adminEnsureEngineeringModule = adminEnsureEngineeringModule;
     window.adminEnsureRepairsModule = adminEnsureRepairsModule;
+    window.adminEnsureLegalModule = adminEnsureLegalModule;
     window.adminRenderHtmlChunks = adminRenderHtmlChunks;
 })();

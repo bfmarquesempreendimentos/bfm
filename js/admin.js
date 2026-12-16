@@ -1139,6 +1139,17 @@ function showSection(sectionId) {
                 });
             } else if (typeof loadAdminRepairs === 'function') loadAdminRepairs();
             break;
+        case 'legal':
+            if (typeof adminEnsureLegalModule === 'function') {
+                adminEnsureLegalModule().then(function() {
+                    if (typeof loadEvidenceRadar === 'function') loadEvidenceRadar();
+                }).catch(function() {
+                    if (typeof loadEvidenceRadar === 'function') loadEvidenceRadar();
+                });
+            } else if (typeof loadEvidenceRadar === 'function') {
+                loadEvidenceRadar();
+            }
+            break;
         case 'analytics':
             if (typeof adminEnsureAnalyticsModule === 'function') {
                 adminEnsureAnalyticsModule().then(function() {

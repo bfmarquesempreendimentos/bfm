@@ -17,7 +17,7 @@
     })();
     </script>
     <link rel="stylesheet" href="styles/main.css?v=37">
-    <link rel="stylesheet" href="styles/admin.css?v=56">
+    <link rel="stylesheet" href="styles/admin.css?v=57">
     <link rel="stylesheet" href="styles/admin-finance.css?v=2">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -1406,12 +1406,75 @@
             <div class="section-header">
                 <div class="section-header-main">
                     <h2>Jurídico</h2>
-                    <p class="section-subtitle">Processos, prazos e modelos — em desenvolvimento.</p>
+                    <p class="section-subtitle">Radar automático de evidências (chuva, alagamento e entorno) para defesa em reparos e processos.</p>
+                </div>
+                <div class="header-actions">
+                    <button type="button" class="btn btn-secondary" id="erRefreshBtn" onclick="refreshEvidenceRadarNow()">
+                        <i class="fas fa-satellite-dish" aria-hidden="true"></i> Coletar agora
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="exportEvidenceRadarCsv()">
+                        <i class="fas fa-file-csv" aria-hidden="true"></i> Exportar CSV
+                    </button>
                 </div>
             </div>
+
+            <div class="content-card er-intro">
+                <p>O sistema busca sozinho, a cada 6 horas, matérias de grande circulação (G1, Extra, O Dia via agregação) e o RSS do G1 Rio sobre <strong>São Gonçalo, Itaboraí, Maricá</strong> e bairros do portfólio. Guarda link, manchete, data, regiões batendo com os imóveis e correlaciona reparos próximos. Também pede arquivamento no Wayback Machine.</p>
+                <p id="erMeta" class="er-meta">Carregando status da coleta…</p>
+                <p class="form-hint">Ficha do prédio, matrícula e engenharia continuam em <button type="button" class="btn-link" onclick="showSection('properties'); if (typeof showPropertiesTab === 'function') showPropertiesTab('docs');">Portfólio → Fichas</button>.</p>
+            </div>
+
             <div class="content-card">
-                <p>Ficha do prédio, matrícula, IPTU e engenharia ficam em <strong>Portfólio → Fichas</strong>.</p>
-                <button type="button" class="btn btn-secondary" onclick="showSection('properties'); if (typeof showPropertiesTab === 'function') showPropertiesTab('docs');">Abrir cadastro do portfólio</button>
+                <div class="brr-toolbar er-toolbar">
+                    <label>Tipo
+                        <select id="erEventType" onchange="loadEvidenceRadar()">
+                            <option value="">Todos</option>
+                            <option value="chuva">Chuva / temporal</option>
+                            <option value="alagamento">Alagamento</option>
+                            <option value="vendaval">Vendaval</option>
+                            <option value="deslizamento">Deslizamento</option>
+                            <option value="falta_agua">Falta d'água</option>
+                            <option value="obra_publica">Obra / rede pública</option>
+                            <option value="incendio">Incêndio / entorno</option>
+                        </select>
+                    </label>
+                    <label>Região
+                        <input id="erRegion" type="search" placeholder="Ex.: Laranjal, São Gonçalo" onchange="loadEvidenceRadar()" onkeydown="if(event.key==='Enter')loadEvidenceRadar()">
+                    </label>
+                    <label>Empreendimento
+                        <select id="erProperty" onchange="loadEvidenceRadar()">
+                            <option value="">Todos os empreendimentos</option>
+                        </select>
+                    </label>
+                    <label>Busca
+                        <input id="erSearch" type="search" placeholder="Palavra na manchete" onkeydown="if(event.key==='Enter')loadEvidenceRadar()">
+                    </label>
+                    <button type="button" class="btn btn-secondary" onclick="loadEvidenceRadar()">
+                        <i class="fas fa-sync-alt" aria-hidden="true"></i> Atualizar lista
+                    </button>
+                </div>
+                <p id="erStatus" class="er-status" hidden></p>
+                <p id="erSummary" class="brr-summary">Abrindo radar…</p>
+                <div id="erEmpty" class="er-empty" hidden>
+                    <p>Nenhuma evidência ainda. A coleta automática roda sozinha; use <strong>Coletar agora</strong> para a primeira varredura.</p>
+                </div>
+                <div class="admin-table-container admin-table-container--elevated">
+                    <table class="admin-table" id="erTable">
+                        <thead>
+                            <tr>
+                                <th>Matéria</th>
+                                <th>Fonte</th>
+                                <th>Data</th>
+                                <th>Tipo</th>
+                                <th>Região / imóveis</th>
+                                <th>Reparos</th>
+                                <th>Score</th>
+                                <th>Links</th>
+                            </tr>
+                        </thead>
+                        <tbody id="erTableBody"></tbody>
+                    </table>
+                </div>
             </div>
         </section>
 
@@ -2501,7 +2564,7 @@
     <script src="js/whatsapp-leads.js?v=35"></script>
     <script src="js/admin-boletos.js?v=36"></script>
     <script src="js/fcm-push.js?v=2"></script>
-    <script src="js/admin-lazy-load.js?v=1"></script>
-    <script src="js/admin.js?v=56"></script>
+    <script src="js/admin-lazy-load.js?v=2"></script>
+    <script src="js/admin.js?v=57"></script>
 </body>
 </html>

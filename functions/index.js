@@ -2964,6 +2964,23 @@ exports.refreshEngineeringVitrineSnapshot = functions
     return null;
   });
 
+const evidenceRadar = require('./evidence-radar');
+/** Jurídico: lista evidências coletadas (notícias/alertas) e dispara ingestão. */
+exports.adminEvidenceRadar = functions
+  .runWith({ timeoutSeconds: 300, memory: '512MB' })
+  .https.onRequest((req, res) => evidenceRadar.adminEvidenceRadarHttp(req, res));
+
+/** Coleta automática de evidências climáticas/entorno — a cada 6h (Brasília). */
+exports.ingestLegalEvidenceRadar = functions
+  .runWith({ timeoutSeconds: 300, memory: '512MB' })
+  .pubsub.schedule('0 */6 * * *')
+  .timeZone('America/Sao_Paulo')
+  .onRun(async () => {
+    const result = await evidenceRadar.runEvidenceIngest();
+    console.log('ingestLegalEvidenceRadar:', result);
+    return null;
+  });
+
 exports.registerFcmToken = functions.https.onRequest((req, res) =>
   fcmPush.registerFcmToken(req, res)
 );
