@@ -1,0 +1,26 @@
+{
+  "reason": "Contratos de locação em preparação — bloquear venda/corretor",
+  "appliedAt": "2026-12-16",
+  "status": "reservado",
+  "note": "Amarelo na vitrine. Corretor não consegue reservar. Quando o contrato de aluguel assinar, marcar occupancy=alugado na ficha da unidade.",
+  "properties": {
+    "3": {
+      "name": "Edifício Bandeirantes — Lopes da Cruz 136",
+      "units": [
+        "APTO 101", "APTO 102", "APTO 103", "APTO 104", "APTO 105",
+        "APTO 106", "APTO 107", "APTO 108", "APTO 109", "APTO 110",
+        "APTO 202", "APTO 203", "APTO 204", "APTO 205", "APTO 206",
+        "APTO 207", "APTO 208", "APTO 209", "APTO 210"
+      ],
+      "keptAssinado": ["APTO 201"]
+    },
+    "4": {
+      "name": "Laranjal — Rua Jussara 178",
+      "unitsNewlyReserved": [
+        "CS 03", "CS 05", "CS 08", "CS 10", "CS 11", "CS 12", "CS 13"
+      ],
+      "alreadyReserved": ["CS 06", "CS 09"],
+      "keptAssinado": ["CS BASE", "CS 01", "CS 02", "CS 04", "CS 07", "CS 14"]
+    }
+  }
+}

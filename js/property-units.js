@@ -14,10 +14,17 @@ function getCodeBaseUnitStatus(propertyId, unitCode) {
 
 /** Resolve status efetivo: override operacional prevalece sobre catálogo. */
 function resolveUnitStatusClient(catalogStatus, overrideStatus) {
+    var cat = String(catalogStatus || 'disponivel').toLowerCase();
     if (overrideStatus != null && overrideStatus !== '') {
-        return String(overrideStatus).toLowerCase();
+        var ov = String(overrideStatus).toLowerCase();
+        // "disponivel" antigo no override não reabre reservado/assinado do catálogo
+        // (ex.: unidades bloqueadas para locação).
+        if (ov === 'disponivel' && (cat === 'reservado' || cat === 'assinado')) {
+            return cat;
+        }
+        return ov;
     }
-    return String(catalogStatus || 'disponivel').toLowerCase();
+    return cat;
 }
 
 function reconcileAuthoritativeUnitStatuses() {

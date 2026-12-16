@@ -11,10 +11,17 @@ function isCatalogStatusLocked(catalogStatus) {
 }
 
 function resolveUnitStatus(catalogStatus, overrideStatus) {
+  var cat = String(catalogStatus || 'disponivel').toLowerCase();
   if (overrideStatus != null && overrideStatus !== '') {
-    return String(overrideStatus).toLowerCase();
+    var ov = String(overrideStatus).toLowerCase();
+    // Override operacional prevalece, mas "disponivel" antigo não reabre
+    // unidade já travada no catálogo (ex.: bloco para locação).
+    if (ov === 'disponivel' && isCatalogStatusLocked(cat)) {
+      return cat;
+    }
+    return ov;
   }
-  return String(catalogStatus || 'disponivel').toLowerCase();
+  return cat;
 }
 
 /** Unidade já fechada — não publicar valor de engenharia na vitrine. */

@@ -1,5 +1,5 @@
 /** Gerado por scripts/build-property-inventory.js — edite data/property-units.json */
-var UNIT_INVENTORY_VERSION = "2026-06-19-messalina-reservas";
+var UNIT_INVENTORY_VERSION = "2026-12-16-locacao-bandeirantes-jussara";
 var SALES_EXCLUDED_PROPERTY_IDS = {"1":true};
 var propertyUnits = {
     "1": {
@@ -207,19 +207,19 @@ var propertyUnits = {
                 "code": "APTO 101",
                 "price": 160000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "APTO 201",
                 "price": 165000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "assinado"
             },
             {
                 "code": "APTO 102",
                 "price": 165000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "APTO 202",
@@ -231,85 +231,85 @@ var propertyUnits = {
                 "code": "APTO 103",
                 "price": 165000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "APTO 203",
                 "price": 160000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "APTO 104",
                 "price": 165000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "APTO 204",
                 "price": 160000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "APTO 105",
                 "price": 165000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "APTO 205",
                 "price": 160000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "APTO 106",
                 "price": 165000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "APTO 206",
                 "price": 160000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "APTO 107",
                 "price": 165000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "APTO 207",
                 "price": 160000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "APTO 108",
                 "price": 165000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "APTO 208",
                 "price": 160000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "APTO 109",
                 "price": 165000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "APTO 209",
                 "price": 160000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "APTO 110",
@@ -321,7 +321,7 @@ var propertyUnits = {
                 "code": "APTO 210",
                 "price": 165000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             }
         ],
         "engineeringValues": {
@@ -337,25 +337,25 @@ var propertyUnits = {
                 "code": "CS BASE",
                 "price": 145000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "assinado"
             },
             {
                 "code": "CS 05",
                 "price": 150000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "CS 10",
                 "price": 150000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "CS 01",
                 "price": 145000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "assinado"
             },
             {
                 "code": "CS 06",
@@ -367,61 +367,61 @@ var propertyUnits = {
                 "code": "CS 11",
                 "price": 150000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "CS 02",
                 "price": 145000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "assinado"
             },
             {
                 "code": "CS 07",
                 "price": 145000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "assinado"
             },
             {
                 "code": "CS 12",
                 "price": 150000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "CS 03",
                 "price": 150000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "CS 08",
                 "price": 142000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "CS 13",
                 "price": 150000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "CS 04",
                 "price": 150000,
                 "bedrooms": 1,
-                "status": "reservado"
+                "status": "assinado"
             },
             {
                 "code": "CS 09",
                 "price": 155000,
                 "bedrooms": 1,
-                "status": "disponivel"
+                "status": "reservado"
             },
             {
                 "code": "CS 14",
                 "price": 150000,
                 "bedrooms": 1,
-                "status": "reservado"
+                "status": "assinado"
             }
         ],
         "engineeringValues": {
