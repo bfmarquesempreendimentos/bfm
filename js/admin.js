@@ -1785,6 +1785,25 @@ function showPropertiesTab(tab) {
             startUnits();
         }
     }
+    if (isList) {
+        var startList = function() {
+            if (typeof loadPortfolioUnitsView === 'function') {
+                // Garante meta de patrimônio (ids 100+) antes de montar os cards
+                Promise.resolve(loadPortfolioUnitsView()).finally(function() {
+                    if (typeof filterAdminProperties === 'function') filterAdminProperties();
+                });
+            } else if (typeof filterAdminProperties === 'function') {
+                filterAdminProperties();
+            } else if (typeof loadPropertiesData === 'function') {
+                loadPropertiesData();
+            }
+        };
+        if (typeof adminEnsurePortfolioUnitsModule === 'function') {
+            adminEnsurePortfolioUnitsModule().then(startList).catch(startList);
+        } else {
+            startList();
+        }
+    }
 }
 
 function openPropertyDocumentation(propertyId) {
@@ -1809,40 +1828,71 @@ function adminKindLabel(pid) {
     return adminInventoryKind(pid) === 'patrimonio' ? 'Patrimônio' : 'À venda';
 }
 
-function propertyPortfolioRowHtml(property) {
-    return `
-        <tr>
-            <td>${property.id}</td>
-            <td>${property.title}</td>
-            <td>${adminKindLabel(property.id)}</td>
-            <td>${property.type}</td>
-            <td>${property.location}</td>
-            <td>R$ ${property.price.toLocaleString('pt-BR')}</td>
-            <td><span class="status-badge status-${property.status}">${getStatusText(property.status)}</span></td>
-            <td>
-                <div class="action-buttons">
-                    <button class="btn-action btn-view" onclick="viewProperty(${property.id})" title="Ver no site">
-                        <i class="fas fa-eye"></i>
-                    </button>
-                    <button class="btn-action btn-edit" onclick="editProperty(${property.id})" title="Editar card">
-                        <i class="fas fa-edit"></i>
-                    </button>
-                    <button class="btn-action" title="Abrir ficha" onclick="openPropertyDocumentation(${property.id})">
-                        <i class="fas fa-folder-open"></i>
-                    </button>
-                    <button class="btn-action btn-delete" onclick="deletePropertyAdmin(${property.id})" title="Excluir">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                </div>
-            </td>
-        </tr>
-    `;
+function portfolioCombinedProperties() {
+    var list = (typeof properties !== 'undefined' && Array.isArray(properties)) ? properties.slice() : [];
+    var seen = {};
+    list.forEach(function(p) { seen[String(p.id)] = true; });
+    var meta = window._portfolioDossierMeta || {};
+    Object.keys(meta).forEach(function(pid) {
+        if (seen[pid]) return;
+        var m = meta[pid];
+        if (!m) return;
+        // Só injeta patrimônio (empreendimentos já vêm de `properties`)
+        if (m.inventoryKind !== 'patrimonio') return;
+        list.push({
+            id: isFinite(Number(pid)) ? Number(pid) : pid,
+            title: m.title || ('Imóvel ' + pid),
+            type: 'patrimonio',
+            location: m.location || 'Patrimônio',
+            price: 0,
+            status: 'disponivel',
+            inventoryKind: 'patrimonio',
+            unitCount: m.unitCount || 0,
+            _fromDossier: true
+        });
+        seen[pid] = true;
+        if (typeof rememberKind === 'function') rememberKind(pid, 'patrimonio');
+    });
+    return list;
+}
+
+function propertyPortfolioCardHtml(property) {
+    var idAttr = typeof property.id === 'string'
+        ? "'" + String(property.id).replace(/'/g, "\\'") + "'"
+        : property.id;
+    var kind = adminKindLabel(property.id);
+    var kindClass = adminInventoryKind(property.id) === 'patrimonio' ? 'admin-card--alert' : '';
+    var priceTxt = property._fromDossier
+        ? ((property.unitCount || 0) + ' unidade(s) · IPTU/matrícula')
+        : ('R$ ' + Number(property.price || 0).toLocaleString('pt-BR'));
+    var editBtn = property._fromDossier
+        ? ''
+        : '<button type="button" class="btn-action btn-edit" onclick="editProperty(' + idAttr + ')" title="Editar card"><i class="fas fa-edit"></i></button>';
+    var viewBtn = property._fromDossier
+        ? ''
+        : '<button type="button" class="btn-action btn-view" onclick="viewProperty(' + idAttr + ')" title="Ver no site"><i class="fas fa-eye"></i></button>';
+    var delBtn = property._fromDossier
+        ? ''
+        : '<button type="button" class="btn-action btn-delete" onclick="deletePropertyAdmin(' + idAttr + ')" title="Excluir"><i class="fas fa-trash"></i></button>';
+    return '<article class="admin-card ' + kindClass + '">' +
+        '<div class="admin-card-top">' +
+        '<div><div class="admin-card-title">' + (property.title || '') + '</div>' +
+        '<div class="admin-card-meta">#' + property.id + ' · ' + (property.type || '—') +
+        ' · ' + (property.location || '—') + '</div></div>' +
+        '<span class="status-badge status-' + (property.status || 'disponivel') + '">' + kind + '</span>' +
+        '</div>' +
+        '<dl class="admin-card-grid">' +
+        '<div><dt>Resumo</dt><dd>' + priceTxt + '</dd></div>' +
+        '<div><dt>Status</dt><dd>' + getStatusText(property.status) + '</dd></div>' +
+        '</dl>' +
+        '<div class="admin-card-actions action-buttons">' +
+        '<button type="button" class="btn btn-secondary btn-sm" onclick="openPropertyDocumentation(' + idAttr + ')"><i class="fas fa-folder-open"></i> Abrir ficha</button> ' +
+        viewBtn + editBtn + delBtn +
+        '</div></article>';
 }
 
 function loadPropertiesData() {
-    const tbody = document.getElementById('propertiesTableBody');
-    if (!tbody) return;
-    tbody.innerHTML = properties.map(propertyPortfolioRowHtml).join('');
+    displayFilteredProperties(portfolioCombinedProperties());
 }
 
 // Filter admin properties
@@ -1853,34 +1903,37 @@ function filterAdminProperties() {
     const typeFilter = typeEl ? typeEl.value : '';
     const statusFilter = statusEl ? statusEl.value : '';
     const searchFilter = searchEl ? searchEl.value.toLowerCase() : '';
-    const kindChip = document.querySelector('.admin-kind-chip.is-active');
+    const kindChip = document.querySelector('#properties .admin-kind-chip.is-active');
     const kindFilter = kindChip ? (kindChip.getAttribute('data-kind') || '') : '';
-    
-    const filtered = properties.filter(property => {
-        const matchesType = !typeFilter || property.type === typeFilter;
-        const matchesStatus = !statusFilter || property.status === statusFilter;
-        const matchesSearch = !searchFilter || 
-            property.title.toLowerCase().includes(searchFilter) ||
-            property.location.toLowerCase().includes(searchFilter);
-        const matchesKind = !kindFilter || adminInventoryKind(property.id) === kindFilter;
-        
+
+    const filtered = portfolioCombinedProperties().filter(property => {
+        const matchesType = !typeFilter || property.type === typeFilter || (typeFilter && property._fromDossier);
+        const matchesStatus = !statusFilter || property.status === statusFilter || property._fromDossier;
+        const title = String(property.title || '').toLowerCase();
+        const loc = String(property.location || '').toLowerCase();
+        const matchesSearch = !searchFilter || title.includes(searchFilter) || loc.includes(searchFilter);
+        const kind = property.inventoryKind || adminInventoryKind(property.id);
+        const matchesKind = !kindFilter || kind === kindFilter;
+
         return matchesType && matchesStatus && matchesSearch && matchesKind;
     });
-    
+
     displayFilteredProperties(filtered);
 }
 
 // Display filtered properties
 function displayFilteredProperties(filteredProperties) {
+    const cards = document.getElementById('propertiesCards');
     const tbody = document.getElementById('propertiesTableBody');
-    if (!tbody) return;
-    
-    if (filteredProperties.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="empty-message">Nenhum imóvel encontrado.</td></tr>';
+    if (!cards && !tbody) return;
+
+    if (!filteredProperties.length) {
+        if (cards) cards.innerHTML = '<div class="er-empty"><p>Nenhum imóvel neste filtro. Em Patrimônio entram os cadastros da relação IPTU.</p></div>';
+        if (tbody) tbody.innerHTML = '';
         return;
     }
-    
-    tbody.innerHTML = filteredProperties.map(propertyPortfolioRowHtml).join('');
+    if (cards) cards.innerHTML = filteredProperties.map(propertyPortfolioCardHtml).join('');
+    if (tbody) tbody.innerHTML = '';
 }
 
 // Get status text

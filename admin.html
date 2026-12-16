@@ -440,26 +440,13 @@
                 </div>
             </div>
 
-            <!-- Properties Table -->
-            <div class="admin-table-container admin-table-container--elevated" id="propertiesListPanel">
-                <div class="admin-table-caption">Portfólio interno. Só empreendimento com vitrine ligada aparece para o corretor.</div>
-                <table class="admin-table" id="propertiesTable">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Título</th>
-                            <th>Finalidade</th>
-                            <th>Tipo</th>
-                            <th>Localização</th>
-                            <th>Preço</th>
-                            <th>Status</th>
-                            <th>Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody id="propertiesTableBody">
-                        <!-- Property rows will be loaded here -->
-                    </tbody>
-                </table>
+            <!-- Properties cards (empreendimentos + patrimônio) -->
+            <div id="propertiesListPanel">
+                <p class="admin-table-caption" style="margin:8px 0 12px;">Portfólio interno em cards. Use <strong>Patrimônio</strong> para IPTU/terrenos/lojas; <strong>À venda</strong> para a vitrine. Unidade a unidade na aba Unidades; documentação na aba Fichas.</p>
+                <div id="propertiesCards" class="admin-cards" aria-live="polite">
+                    <div class="er-empty"><p>Carregando portfólio…</p></div>
+                </div>
+                <table id="propertiesTable" class="admin-table-sr-only" hidden aria-hidden="true"><tbody id="propertiesTableBody"></tbody></table>
             </div>
 
             <div id="propertiesUnitsPanel" class="properties-units-panel" hidden>
@@ -1387,7 +1374,7 @@
             <div class="section-header">
                 <div class="section-header-main">
                     <h2>Aluguéis</h2>
-                    <p class="section-subtitle">Imóveis alugados, parados ou de uso próprio — separados da vitrine de venda.</p>
+                    <p class="section-subtitle">Só contratos de locação (alugado / uso próprio). Terrenos e IPTU ficam em Portfólio → Patrimônio — não misturam aqui.</p>
                 </div>
                 <div class="header-actions">
                     <button type="button" class="btn btn-secondary" onclick="loadRentalsAdmin()">
@@ -1396,10 +1383,10 @@
                 </div>
             </div>
             <div class="admin-kind-chips" role="tablist" aria-label="Filtro de aluguéis">
-                <button type="button" class="admin-kind-chip is-active" data-rent-filter="" onclick="filterRentalsAdmin('')">Todos</button>
+                <button type="button" class="admin-kind-chip is-active" data-rent-filter="" onclick="filterRentalsAdmin('')">Locação ativa</button>
                 <button type="button" class="admin-kind-chip" data-rent-filter="alugado" onclick="filterRentalsAdmin('alugado')">Alugados</button>
-                <button type="button" class="admin-kind-chip" data-rent-filter="vago" onclick="filterRentalsAdmin('vago')">Parados</button>
                 <button type="button" class="admin-kind-chip" data-rent-filter="uso_proprio" onclick="filterRentalsAdmin('uso_proprio')">Uso próprio</button>
+                <button type="button" class="admin-kind-chip" data-rent-filter="vago" onclick="filterRentalsAdmin('vago')">Parados (locação)</button>
             </div>
             <div class="content-card">
                 <div class="brr-toolbar er-toolbar">

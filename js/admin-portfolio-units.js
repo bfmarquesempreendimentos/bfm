@@ -161,15 +161,40 @@
         });
     }
 
+    function syncDossierMetaFromRows(rows) {
+        var meta = {};
+        (rows || []).forEach(function(r) {
+            var pid = String(r.propertyId || '');
+            if (!pid) return;
+            if (!meta[pid]) {
+                meta[pid] = {
+                    id: r.propertyId,
+                    title: r.propertyName || ('Imóvel ' + pid),
+                    inventoryKind: r.inventoryKind || '',
+                    unitCount: 0,
+                    location: '',
+                };
+            }
+            meta[pid].unitCount += 1;
+            if (r.propertyName) meta[pid].title = r.propertyName;
+            if (r.inventoryKind) meta[pid].inventoryKind = r.inventoryKind;
+            if (typeof rememberKind === 'function' && r.inventoryKind) {
+                rememberKind(pid, r.inventoryKind);
+            }
+        });
+        window._portfolioDossierMeta = meta;
+        return meta;
+    }
+
     async function ensureData() {
         if (_loading) return;
         _loading = true;
         try {
             var pair = await Promise.all([fetchAllUnitRows(), fetchOverrides()]);
-            _allRows = enrich(pair[0]);
             _overrides = pair[1] || {};
-            // re-enrich with fresh overrides
             _allRows = enrich(pair[0]);
+            syncDossierMetaFromRows(_allRows);
+            if (typeof filterAdminProperties === 'function') filterAdminProperties();
         } finally {
             _loading = false;
         }
@@ -236,15 +261,22 @@
         if (summary) summary.textContent = 'Carregando aluguéis…';
         try {
             await ensureData();
+            // Locação de verdade — não misturar patrimônio/IPTU (vago) neste módulo.
             var rentalish = _allRows.filter(function(r) {
-                var occ = r.occupancy || r.occupancyEffective || '';
-                return occ === 'alugado' || occ === 'vago' || occ === 'uso_proprio';
+                var occ = r.occupancy || '';
+                if (_rentFilter === 'vago') {
+                    // Parados: só unidades que já tiveram vínculo de locação ou estão em empreendimento de venda
+                    return occ === 'vago' && (r.leaseTenant || r.leaseRent || r.inventoryKind !== 'patrimonio');
+                }
+                if (_rentFilter === 'alugado') return occ === 'alugado';
+                if (_rentFilter === 'uso_proprio') return occ === 'uso_proprio';
+                // "Locação ativa" (padrão): alugado + uso próprio
+                return occ === 'alugado' || occ === 'uso_proprio';
             });
             fillRentPropertyFilter(rentalish);
             var q = String((document.getElementById('rentSearch') || {}).value || '').trim().toLowerCase();
             var pid = String((document.getElementById('rentProperty') || {}).value || '');
             var rows = rentalish.filter(function(r) {
-                if (_rentFilter && (r.occupancy || '') !== _rentFilter) return false;
                 if (pid && String(r.propertyId) !== pid) return false;
                 if (q) {
                     var hay = [r.unitCode, r.propertyName, r.matricula, r.leaseTenant, r.leaseDoc].join(' ').toLowerCase();
@@ -256,7 +288,7 @@
                 var alug = rows.filter(function(r) { return r.occupancy === 'alugado'; }).length;
                 summary.textContent = rows.length + ' unidade(s) · ' + alug + ' alugada(s)';
             }
-            renderCards('rentCards', rows, 'Nenhum imóvel de aluguel/patrimônio neste filtro. Marque a situação na ficha da unidade.');
+            renderCards('rentCards', rows, 'Nenhuma locação neste filtro. Terrenos/IPTU ficam em Portfólio → Patrimônio.');
         } catch (e) {
             if (summary) summary.textContent = e.message || 'Falha ao carregar';
             renderCards('rentCards', [], e.message || 'Falha ao carregar');

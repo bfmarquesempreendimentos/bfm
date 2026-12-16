@@ -843,10 +843,25 @@
     }
 
     function propertyOptionsHtml() {
-        var list = (typeof properties !== 'undefined' && properties) ? properties : [];
+        var list = (typeof properties !== 'undefined' && properties) ? properties.slice() : [];
+        var seen = {};
+        list.forEach(function(p) { seen[String(p.id)] = true; });
+        var meta = window._portfolioDossierMeta || {};
+        Object.keys(meta).forEach(function(pid) {
+            if (seen[pid]) return;
+            var m = meta[pid];
+            if (!m || m.inventoryKind !== 'patrimonio') return;
+            list.push({
+                id: isFinite(Number(pid)) ? Number(pid) : pid,
+                title: m.title || ('Imóvel ' + pid),
+                inventoryKind: 'patrimonio'
+            });
+            seen[pid] = true;
+            rememberKind(pid, 'patrimonio');
+        });
         var html = '<option value="">Selecione o imóvel</option>';
         list.forEach(function(p) {
-            var kind = propertyInventoryKind(p.id);
+            var kind = p.inventoryKind || propertyInventoryKind(p.id);
             if (_kindFilter && kind !== _kindFilter) return;
             var tag = kind === 'patrimonio' ? ' · patrimônio' : '';
             html += '<option value="' + esc(p.id) + '">' + esc((p.title || p.name || ('Imóvel ' + p.id)) + tag) + '</option>';
