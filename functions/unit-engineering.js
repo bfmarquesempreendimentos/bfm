@@ -1030,6 +1030,25 @@ async function adminUnitEngineeringHttp(req, res) {
         : await loadAllRows(db);
       var merged = filterPid ? mergeListForProperty(filterPid, rows) : { catalog: null, rows: rows };
       var property = filterPid ? await loadPropertyDossier(db, filterPid) : null;
+      var metaByPid = {};
+      var propSnapList = await db.collection(PROP_COL).limit(500).get();
+      propSnapList.forEach(function(doc) {
+        var d = doc.data() || {};
+        metaByPid[doc.id] = {
+          officialName: d.officialName || '',
+          inventoryKind: d.inventoryKind === 'patrimonio' ? 'patrimonio' : 'empreendimento',
+        };
+      });
+      merged.rows = (merged.rows || []).map(function(r) {
+        var pid = String(r.propertyId || '');
+        var cat = catalogUnits(r.propertyId);
+        var fromCat = cat && cat.name ? cat.name : '';
+        var meta = metaByPid[pid] || {};
+        return Object.assign({}, r, {
+          propertyName: fromCat || meta.officialName || r.propertyName || ('Imóvel ' + pid),
+          inventoryKind: meta.inventoryKind || (fromCat ? 'empreendimento' : ''),
+        });
+      });
       return res.json({
         ok: true,
         rows: merged.rows,

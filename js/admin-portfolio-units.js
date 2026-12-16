@@ -137,6 +137,8 @@
                 '<div class="pu-chips">' + chips + '</div>' +
                 '</div>' +
                 '<div class="pu-meta">Matrícula ' + esc(r.matricula || '—') +
+                ' · IPTU ' + esc(r.inscricaoMunicipal || '—') +
+                (r.iptuMonthlyAmount ? ' · R$ mensal ' + esc(fmtMoney(r.iptuMonthlyAmount)) : '') +
                 ' · Engenharia ' + esc(fmtMoney(r.engineeringValue)) +
                 ' · Preço ' + esc(fmtMoney(r.salePrice)) + '</div>' +
                 lease +
