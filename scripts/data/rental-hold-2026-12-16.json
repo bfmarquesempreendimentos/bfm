@@ -2,30 +2,34 @@
   "reason": "Contratos de locação em preparação — bloquear venda/corretor",
   "appliedAt": "2026-12-16",
   "status": "reservado",
-  "note": "Fichas marcadas occupancy=alugado. Amarelo/reservado permanece para bloquear corretor até sync Firestore.",
+  "occupancy": "alugado",
+  "source": "vitrine ao vivo (13 Bandeirantes + 8 Laranjal = 21)",
+  "note": "Somente unidades DISPONÍVEIS na vitrine. Reservas/assinados existentes não foram alterados.",
   "properties": {
     "3": {
       "name": "Edifício Bandeirantes — Lopes da Cruz 136",
       "units": [
-        "APTO 101",
         "APTO 102",
-        "APTO 103",
-        "APTO 104",
-        "APTO 105",
-        "APTO 106",
-        "APTO 107",
-        "APTO 108",
-        "APTO 109",
-        "APTO 110",
         "APTO 202",
+        "APTO 103",
         "APTO 203",
+        "APTO 104",
         "APTO 204",
-        "APTO 205",
-        "APTO 206",
+        "APTO 105",
+        "APTO 107",
         "APTO 207",
         "APTO 208",
         "APTO 209",
+        "APTO 110",
         "APTO 210"
+      ],
+      "keptReservado": [
+        "APTO 101",
+        "APTO 106",
+        "APTO 108",
+        "APTO 109",
+        "APTO 205",
+        "APTO 206"
       ],
       "keptAssinado": [
         "APTO 201"
@@ -34,27 +38,25 @@
     "4": {
       "name": "Laranjal — Rua Jussara 178",
       "unitsNewlyReserved": [
-        "CS 03",
         "CS 05",
-        "CS 08",
         "CS 10",
+        "CS 06",
         "CS 11",
         "CS 12",
+        "CS 03",
+        "CS 08",
         "CS 13"
       ],
-      "alreadyReserved": [
-        "CS 06",
-        "CS 09"
-      ],
+      "alreadyReserved": [],
       "keptAssinado": [
         "CS BASE",
         "CS 01",
         "CS 02",
         "CS 04",
         "CS 07",
+        "CS 09",
         "CS 14"
       ]
     }
-  },
-  "occupancy": "alugado"
+  }
 }

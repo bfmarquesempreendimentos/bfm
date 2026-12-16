@@ -1,5 +1,5 @@
 /** Gerado por scripts/build-property-inventory.js — edite data/property-units.json */
-var UNIT_INVENTORY_VERSION = "2026-12-16-locacao-bandeirantes-jussara";
+var UNIT_INVENTORY_VERSION = "2026-12-16-locacao-21-unidades";
 var SALES_EXCLUDED_PROPERTY_IDS = {"1":true};
 var propertyUnits = {
     "1": {
@@ -415,7 +415,7 @@ var propertyUnits = {
                 "code": "CS 09",
                 "price": 155000,
                 "bedrooms": 1,
-                "status": "reservado"
+                "status": "assinado"
             },
             {
                 "code": "CS 14",

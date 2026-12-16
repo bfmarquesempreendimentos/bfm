@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-16-locacao-bandeirantes-jussara",
+  "version": "2026-12-16-locacao-21-unidades",
   "salesExcludedPropertyIds": [
     1
   ],
@@ -417,7 +417,7 @@
           "code": "CS 09",
           "price": 155000,
           "bedrooms": 1,
-          "status": "reservado"
+          "status": "assinado"
         },
         {
           "code": "CS 14",

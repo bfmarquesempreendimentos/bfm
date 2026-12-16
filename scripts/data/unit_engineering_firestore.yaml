@@ -313,7 +313,6 @@ documents:
   daysLeft: -93
   status: vencida
   valuePerM2: 5003.13
-  notes: Contrato de locação em preparação / unidade alugada — bloqueada para venda.
   updatedBy: admin-rental-hold
   reportName: LAUDO 2.pdf
   reportPath: engineering-reports/1794340330132-LAUDO_2.pdf
@@ -353,7 +352,6 @@ documents:
     archivedAt: '2026-11-10T19:54:47.172Z'
     archivedBy: raphaelmonteirodasilva@yahoo.com.br
   updatedAt: '2026-11-10T19:54:46.274Z'
-  occupancy: alugado
 - __path__: unit_engineering/3__apto_102
   updatedBy: admin-rental-hold
   unitCode: APTO 102
@@ -395,7 +393,6 @@ documents:
   unitCode: APTO 106
   inscricaoMunicipal: '359068006'
   propertyId: 3
-  notes: Contrato de locação em preparação / unidade alugada — bloqueada para venda.
   updatedBy: admin-rental-hold
   salePrice: 165000
   rgiName: ''
@@ -421,7 +418,6 @@ documents:
   valuePerM2: 6347.72
   appraiser: IGOR MIRANDA DO REGO BARROS
   laudoUnitHint: '106'
-  occupancy: alugado
 - __path__: unit_engineering/3__apto_107
   updatedBy: admin-rental-hold
   unitCode: APTO 107
@@ -434,15 +430,11 @@ documents:
   unitCode: APTO 108
   inscricaoMunicipal: '359068008'
   propertyId: 3
-  occupancy: alugado
-  notes: Contrato de locação em preparação / unidade alugada — bloqueada para venda.
 - __path__: unit_engineering/3__apto_109
   updatedBy: admin-rental-hold
   unitCode: APTO 109
   inscricaoMunicipal: '359068009'
   propertyId: 3
-  occupancy: alugado
-  notes: Contrato de locação em preparação / unidade alugada — bloqueada para venda.
 - __path__: unit_engineering/3__apto_110
   unitCode: APTO 110
   inscricaoMunicipal: '359068010'
@@ -498,7 +490,6 @@ documents:
   unitCode: APTO 205
   inscricaoMunicipal: '359068015'
   propertyId: 3
-  notes: Contrato de locação em preparação / unidade alugada — bloqueada para venda.
   updatedBy: admin-rental-hold
   salePrice: 160000
   rgiName: ''
@@ -523,14 +514,11 @@ documents:
   appraisalDate: '2026-06-01'
   expiresAt: '2026-12-01'
   updatedAt: '2026-11-10T22:20:00.000Z'
-  occupancy: alugado
 - __path__: unit_engineering/3__apto_206
   updatedBy: admin-rental-hold
   unitCode: APTO 206
   inscricaoMunicipal: '359068016'
   propertyId: 3
-  occupancy: alugado
-  notes: Contrato de locação em preparação / unidade alugada — bloqueada para venda.
 - __path__: unit_engineering/3__apto_207
   updatedBy: admin-rental-hold
   unitCode: APTO 207
@@ -683,8 +671,6 @@ documents:
   expiresAt: '2027-01-16'
   updatedBy: admin-rental-hold
   updatedAt: '2026-11-18T13:35:31.342Z'
-  occupancy: alugado
-  notes: Contrato de locação em preparação / unidade alugada — bloqueada para venda.
 - __path__: unit_engineering/4__cs_10
   updatedBy: admin-rental-hold
   unitCode: CS 10
