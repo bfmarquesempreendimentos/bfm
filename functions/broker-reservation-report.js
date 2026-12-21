@@ -7,7 +7,10 @@ var {
   sendMediaById,
   extractMetaError,
   listWabaPhoneNumbers,
+  waitForWhatsAppDeliveryStatus,
+  explainMetaDeliveryError,
 } = require('./chatbot/whatsapp-api');
+var { getLeadByPhone } = require('./chatbot/lead-manager');
 
 var BRUNO_PERSONAL_HINT = '995557010';
 
@@ -79,6 +82,55 @@ async function resolveSendPhoneNumberId(db, channel) {
   return { phoneNumberId: campaignId, channel: 'campaign', fallback: true };
 }
 
+async function hasWhatsAppSessionWindow(waPhone) {
+  if (!waPhone) return false;
+  try {
+    var lead = await getLeadByPhone(waPhone);
+    if (!lead) return false;
+    var lastUser = lead.lastUserMessageAt || lead.lastMessageAt || lead.updatedAt;
+    if (!lastUser) return false;
+    var age = Date.now() - new Date(lastUser).getTime();
+    return age >= 0 && age < 24 * 60 * 60 * 1000;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function verifyDocumentDelivery(messageId) {
+  if (!messageId) {
+    return {
+      deliveryStatus: 'unknown',
+      deliveryFailed: false,
+      deliveryHint: 'Meta não retornou ID da mensagem — entrega incerta. Confira o celular.',
+    };
+  }
+  var delivery = await waitForWhatsAppDeliveryStatus(messageId, 18000);
+  if (delivery.status === 'failed') {
+    return {
+      deliveryStatus: 'failed',
+      deliveryFailed: true,
+      deliveryHint: delivery.errorHint || explainMetaDeliveryError(delivery.errors) ||
+        'A Meta reportou falha na entrega. Fora da janela de 24h o WhatsApp não entrega planilha (documento livre). Peça ao corretor mandar um “oi” para a Bia e tente de novo, ou use “Abrir conversa (eu envio)”.',
+      deliveryErrors: delivery.errors || [],
+    };
+  }
+  if (delivery.status === 'delivered' || delivery.status === 'read') {
+    return { deliveryStatus: delivery.status, deliveryFailed: false, deliveryHint: '' };
+  }
+  if (delivery.status === 'sent') {
+    return {
+      deliveryStatus: 'sent',
+      deliveryFailed: false,
+      deliveryHint: 'Aceito pelo WhatsApp; confirmação no aparelho ainda pendente. Se não chegar em 1–2 min, use “Abrir conversa (eu envio)”.',
+    };
+  }
+  return {
+    deliveryStatus: delivery.status || 'pending',
+    deliveryFailed: false,
+    deliveryHint: 'Sem confirmação de entrega a tempo. Se não chegar, o corretor precisa falar com a Bia nas últimas 24h ou use “Abrir conversa (eu envio)”.',
+  };
+}
+
 async function sendBrokerReservationReportsHttp(req, res) {
   allowCors(res);
   if (req.method === 'OPTIONS') return res.sendStatus(204);
@@ -102,23 +154,57 @@ async function sendBrokerReservationReportsHttp(req, res) {
     if (!resolved.phoneNumberId) {
       return res.status(400).json({ error: 'Número WhatsApp de envio não configurado' });
     }
+
+    // Documento livre (xlsx) só entrega dentro da janela de 24h (cliente falou com o número da Bia).
+    var hasSession = await hasWhatsAppSessionWindow(phone);
+    if (!hasSession && body.forceOutsideSession !== true) {
+      return res.status(409).json({
+        ok: false,
+        error:
+          'Sem janela de 24h com este WhatsApp. A API até “aceita”, mas a planilha não chega no celular. ' +
+          'Peça ao corretor mandar um “oi” para a Bia e tente de novo, ou use “Abrir conversa (eu envio)”.',
+        code: 'NEEDS_SESSION_WINDOW',
+        to: phone,
+        channel: resolved.channel,
+      });
+    }
+
     var uploaded = await uploadMediaBuffer(
       buf,
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       filename,
       { phoneNumberId: resolved.phoneNumberId }
     );
-    await sendMediaById(phone, 'document', uploaded.id, {
+    var sent = await sendMediaById(phone, 'document', uploaded.id, {
       filename: filename,
       caption: caption,
       phoneNumberId: resolved.phoneNumberId,
     });
+    var delivery = await verifyDocumentDelivery(sent && sent.messageId);
+
+    if (delivery.deliveryFailed) {
+      return res.status(502).json({
+        ok: false,
+        error: delivery.deliveryHint || 'WhatsApp não entregou a planilha no celular.',
+        code: 'DELIVERY_FAILED',
+        to: phone,
+        filename: filename,
+        channel: resolved.channel,
+        waMessageId: (sent && sent.messageId) || '',
+        deliveryStatus: delivery.deliveryStatus,
+      });
+    }
+
     return res.json({
       ok: true,
       to: phone,
       filename: filename,
       channel: resolved.channel,
       fallbackToCampaign: !!resolved.fallback,
+      waMessageId: (sent && sent.messageId) || '',
+      deliveryStatus: delivery.deliveryStatus,
+      deliveryHint: delivery.deliveryHint || '',
+      sessionWindow: hasSession,
     });
   } catch (err) {
     console.error('adminBrokerReservationReportSend:', err);

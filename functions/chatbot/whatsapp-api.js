@@ -176,9 +176,14 @@ async function sendMediaById(to, waType, mediaId, opts = {}) {
     payload.document = { id: mediaId, filename: filename };
     if (caption) payload.document.caption = caption;
   }
-  await axios.post(url, payload, {
+  const resp = await axios.post(url, payload, {
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
   });
+  var mid = '';
+  if (resp.data && resp.data.messages && resp.data.messages[0]) {
+    mid = resp.data.messages[0].id || '';
+  }
+  return { messageId: mid, to: to, mediaId: mediaId };
 }
 
 async function sendInteractiveList(to, bodyText, buttonText, sections, options = {}) {

@@ -683,15 +683,27 @@
                         if (res.fallbackToCampaign) {
                             failed.push(g.name + ' (enviado pelo número da campanha: pessoal não encontrado na conta WhatsApp)');
                         }
+                        if (res.deliveryHint) {
+                            failed.push(g.name + ' (aviso: ' + res.deliveryHint + ')');
+                        }
                     } else failed.push(g.name + ': ' + ((res && res.error) || 'falhou'));
                 } catch (sendErr) {
-                    failed.push(g.name + ': ' + (sendErr.message || 'falhou'));
+                    var errMsg = sendErr.message || 'falhou';
+                    // adminPostJson costuma jogar o error do JSON (409/502) na message
+                    failed.push(g.name + ': ' + errMsg);
                 }
             }
-            var msg = sent + ' envio(s) ok.';
-            if (failed.length) msg += ' Falhas: ' + failed.join('; ');
+            var msg = sent
+                ? (sent + ' planilha(s) aceita(s) pela Meta' + (failed.length ? '' : ' e sem falha reportada') + '.')
+                : 'Nenhuma planilha enviada.';
+            if (failed.length) msg += ' Problemas: ' + failed.join('; ');
+            if (!sent && failed.length) {
+                msg += ' Dica: o destinatário precisa ter falado com a Bia nas últimas 24h, ou use “Abrir conversa (eu envio)”.';
+            }
             if (status) status.textContent = msg;
-            if (typeof showMessage === 'function') showMessage(msg, failed.length ? 'warning' : 'success');
+            if (typeof showMessage === 'function') {
+                showMessage(msg, !sent ? 'error' : (failed.length ? 'warning' : 'success'));
+            }
         } catch (err) {
             if (status) status.textContent = err.message || 'Erro no envio.';
             if (typeof showMessage === 'function') showMessage(err.message || 'Erro no envio.', 'error');
