@@ -629,88 +629,9 @@ async function adminReservationsMutate(req, res) {
     }
 
     if (action === 'admin_create') {
-      var createPid = body.propertyId;
-      if (createPid === undefined || createPid === null || createPid === '') {
-        return res.status(400).json({ error: 'propertyId obrigatório' });
-      }
-      var slotResolvedCreate = resolveSaleSlot(createPid, body.unitCode);
-      if (slotResolvedCreate.error) return res.status(400).json({ error: slotResolvedCreate.error });
-      var uCodeCreate = slotResolvedCreate.unitCode;
-      var sKeyCreate = reservationSlotKey(createPid, uCodeCreate);
-      var conflictCreate = await findConflictingReservation(db, sKeyCreate, null);
-      if (conflictCreate) {
-        return res.status(409).json({ error: 'Já existe reserva pendente ou ativa para esta unidade.' });
-      }
-      var createStatus = String(body.status || 'active').trim().toLowerCase();
-      if (createStatus !== 'pending' && createStatus !== 'active') {
-        return res.status(400).json({ error: 'status deve ser pending ou active' });
-      }
-      if (createStatus === 'active') {
-        var stCreate = await getEffectiveUnitStatus(db, createPid, uCodeCreate);
-        if (stCreate !== 'disponivel' && stCreate !== 'reservado') {
-          return res.status(409).json({ error: 'Unidade não está disponível (' + stCreate + ').' });
-        }
-      }
-      var brokerIdCreate = String(body.brokerId || '').trim();
-      var brokerEmailCreate = String(body.brokerEmail || '').trim().toLowerCase();
-      var brokerRowCreate = null;
-      if (brokerIdCreate) {
-        var brokerSnap = await db.collection('brokers').doc(brokerIdCreate).get();
-        if (brokerSnap.exists) brokerRowCreate = { id: brokerSnap.id, data: brokerSnap.data() || {} };
-      } else if (brokerEmailCreate) {
-        brokerRowCreate = await brokerAuth.findBrokerByEmail(db, brokerEmailCreate);
-      }
-      var clientCreate = body.client || body.clientInfo || {};
-      var clientNameCreate = String(clientCreate.name || body.clientName || 'Reserva administrativa').trim();
-      var rawCreate = getPropertyUnitsRaw(createPid);
-      var unitPriceCreate = body.unitPrice != null ? Number(body.unitPrice) : null;
-      var unitBedroomsCreate = body.unitBedrooms != null ? Number(body.unitBedrooms) : null;
-      if (rawCreate && rawCreate.units && uCodeCreate) {
-        var uc;
-        for (uc = 0; uc < rawCreate.units.length; uc++) {
-          if (rawCreate.units[uc].code === uCodeCreate) {
-            if (unitPriceCreate == null) unitPriceCreate = rawCreate.units[uc].price;
-            if (unitBedroomsCreate == null) unitBedroomsCreate = rawCreate.units[uc].bedrooms;
-            break;
-          }
-        }
-      }
-      var nowCreate = isoNow();
-      var createDoc = {
-        propertyId: typeof createPid === 'number' ? createPid : Number(createPid) || createPid,
-        propertyTitle: String(body.propertyTitle || propertyTitleFromCatalog(createPid, rawCreate)).trim(),
-        unitCode: uCodeCreate || '',
-        unitPrice: unitPriceCreate,
-        unitBedrooms: unitBedroomsCreate,
-        reservationSlotKey: sKeyCreate,
-        brokerId: brokerRowCreate ? brokerRowCreate.id : '',
-        brokerName: brokerRowCreate ? (brokerRowCreate.data.name || '') : String(body.brokerName || 'A definir').trim(),
-        brokerEmail: brokerRowCreate ? (brokerRowCreate.data.email || brokerEmailCreate) : brokerEmailCreate,
-        brokerPhone: brokerRowCreate ? (brokerRowCreate.data.phone || '') : String(body.brokerPhone || '').trim(),
-        client: {
-          name: clientNameCreate,
-          email: String(clientCreate.email || '').trim(),
-          phone: String(clientCreate.phone || '').trim(),
-          cpf: String(clientCreate.cpf || '').replace(/\D/g, ''),
-          notes: String(clientCreate.notes || body.notes || '').trim(),
-        },
-        requestedAt: nowCreate,
-        createdAt: nowCreate,
-        status: createStatus,
-        source: 'admin_create',
-        notes: String(body.notes || '').trim(),
-        updatedAt: nowCreate,
-      };
-      if (createStatus === 'active') {
-        createDoc.approvedAt = nowCreate;
-        createDoc.approvedBy = authResult.email || 'admin';
-        createDoc.expiresAt = endOfBusinessDaysFrom(new Date(), RESERVATION_BUSINESS_DAYS).toISOString();
-      }
-      var createRef = await col.add(createDoc);
-      if (createStatus === 'active' && uCodeCreate) {
-        await applyUnitStatusOverride(db, createPid, uCodeCreate, 'reservado');
-      }
-      return res.json({ ok: true, reservation: reservationPublicRow(createRef.id, createDoc) });
+      var created = await adminCreateReservationInternal(db, body, (authResult && authResult.email) || 'admin');
+      if (!created.ok) return res.status(created.statusCode || 400).json({ error: created.error });
+      return res.json({ ok: true, reservation: created.reservation });
     }
 
     if (action === 'assign_broker') {
@@ -1069,6 +990,92 @@ async function adminReservationsMutate(req, res) {
   }
 }
 
+async function adminCreateReservationInternal(db, body, approvedBy) {
+  body = body || {};
+  var createPid = body.propertyId;
+  if (createPid === undefined || createPid === null || createPid === '') {
+    return { ok: false, statusCode: 400, error: 'propertyId obrigatório' };
+  }
+  var slotResolvedCreate = resolveSaleSlot(createPid, body.unitCode);
+  if (slotResolvedCreate.error) return { ok: false, statusCode: 400, error: slotResolvedCreate.error };
+  var uCodeCreate = slotResolvedCreate.unitCode;
+  var sKeyCreate = reservationSlotKey(createPid, uCodeCreate);
+  var conflictCreate = await findConflictingReservation(db, sKeyCreate, null);
+  if (conflictCreate) {
+    return { ok: false, statusCode: 409, error: 'Já existe reserva pendente ou ativa para esta unidade.' };
+  }
+  var createStatus = String(body.status || 'active').trim().toLowerCase();
+  if (createStatus !== 'pending' && createStatus !== 'active') {
+    return { ok: false, statusCode: 400, error: 'status deve ser pending ou active' };
+  }
+  if (createStatus === 'active') {
+    var stCreate = await getEffectiveUnitStatus(db, createPid, uCodeCreate);
+    if (stCreate !== 'disponivel' && stCreate !== 'reservado') {
+      return { ok: false, statusCode: 409, error: 'Unidade não está disponível (' + stCreate + ').' };
+    }
+  }
+  var brokerIdCreate = String(body.brokerId || '').trim();
+  var brokerEmailCreate = String(body.brokerEmail || '').trim().toLowerCase();
+  var brokerRowCreate = null;
+  if (brokerIdCreate) {
+    var brokerSnap = await db.collection('brokers').doc(brokerIdCreate).get();
+    if (brokerSnap.exists) brokerRowCreate = { id: brokerSnap.id, data: brokerSnap.data() || {} };
+  } else if (brokerEmailCreate) {
+    brokerRowCreate = await brokerAuth.findBrokerByEmail(db, brokerEmailCreate);
+  }
+  var clientCreate = body.client || body.clientInfo || {};
+  var clientNameCreate = String(clientCreate.name || body.clientName || 'Reserva administrativa').trim();
+  var rawCreate = getPropertyUnitsRaw(createPid);
+  var unitPriceCreate = body.unitPrice != null ? Number(body.unitPrice) : null;
+  var unitBedroomsCreate = body.unitBedrooms != null ? Number(body.unitBedrooms) : null;
+  if (rawCreate && rawCreate.units && uCodeCreate) {
+    var uc;
+    for (uc = 0; uc < rawCreate.units.length; uc++) {
+      if (rawCreate.units[uc].code === uCodeCreate) {
+        if (unitPriceCreate == null) unitPriceCreate = rawCreate.units[uc].price;
+        if (unitBedroomsCreate == null) unitBedroomsCreate = rawCreate.units[uc].bedrooms;
+        break;
+      }
+    }
+  }
+  var nowCreate = isoNow();
+  var createDoc = {
+    propertyId: typeof createPid === 'number' ? createPid : Number(createPid) || createPid,
+    propertyTitle: String(body.propertyTitle || propertyTitleFromCatalog(createPid, rawCreate)).trim(),
+    unitCode: uCodeCreate || '',
+    unitPrice: unitPriceCreate,
+    unitBedrooms: unitBedroomsCreate,
+    reservationSlotKey: sKeyCreate,
+    brokerId: brokerRowCreate ? brokerRowCreate.id : '',
+    brokerName: brokerRowCreate ? (brokerRowCreate.data.name || '') : String(body.brokerName || 'A definir').trim(),
+    brokerEmail: brokerRowCreate ? (brokerRowCreate.data.email || brokerEmailCreate) : brokerEmailCreate,
+    brokerPhone: brokerRowCreate ? (brokerRowCreate.data.phone || '') : String(body.brokerPhone || '').trim(),
+    client: {
+      name: clientNameCreate,
+      email: String(clientCreate.email || '').trim(),
+      phone: String(clientCreate.phone || '').trim(),
+      cpf: String(clientCreate.cpf || '').replace(/\D/g, ''),
+      notes: String(clientCreate.notes || body.notes || '').trim(),
+    },
+    requestedAt: nowCreate,
+    createdAt: nowCreate,
+    status: createStatus,
+    source: body.source || 'admin_create',
+    notes: String(body.notes || '').trim(),
+    updatedAt: nowCreate,
+  };
+  if (createStatus === 'active') {
+    createDoc.approvedAt = nowCreate;
+    createDoc.approvedBy = approvedBy || 'admin';
+    createDoc.expiresAt = endOfBusinessDaysFrom(new Date(), RESERVATION_BUSINESS_DAYS).toISOString();
+  }
+  var createRef = await db.collection('reservations').add(createDoc);
+  if (createStatus === 'active' && uCodeCreate) {
+    await applyUnitStatusOverride(db, createPid, uCodeCreate, 'reservado');
+  }
+  return { ok: true, reservation: reservationPublicRow(createRef.id, createDoc) };
+}
+
 module.exports = {
   RESERVATION_BUSINESS_DAYS,
   endOfBusinessDaysFrom,
@@ -1076,4 +1083,6 @@ module.exports = {
   brokerCreateReservation,
   brokerMyReservations,
   adminReservationsMutate,
+  adminCreateReservationInternal,
+  reservationPublicRow,
 };

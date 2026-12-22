@@ -7,6 +7,7 @@ const { simulateFinancing, formatSimulationResult } = require('./finance-simulat
 const { getOrCreateLead, saveMessage, getConversationHistory, qualifyLead, addInterestedProperty, scheduleVisit, updateLead, incrementAdminUnread, inferCategoryFromMotivo, normalizeWhatsAppPhone, recordInboundActivity, getLeadByPhone, queueInboundEmailAlert, getBiaTrainingPromptExtra, recordBiaAutoLesson, setFollowUpExclusion, findRegisteredBrokerByPhone, getBrokerBiaPromptBlock, BRUNO_CORRETOR_PHONE_DISPLAY } = require('./lead-manager');
 const { detectAgeFinancingBlock } = require('./follow-up-engine');
 const { sendWelcomeMessage, sendBrokerWelcomeMessage } = require('./templates');
+const { isSecretaryAdminPhone, handleSecretaryMessage } = require('./secretary-admin');
 
 function delay(ms) {
   return new Promise(function(resolve) { setTimeout(resolve, ms); });
@@ -635,6 +636,22 @@ async function handleIncomingMessage(messageData) {
   await saveMessage(phone, 'user', userContent, undefined, userMsgMeta);
   await recordInboundActivity(phone, userContent);
   await queueInboundEmailAlert(phone, profileName || (lead && lead.name) || '', userContent);
+
+  if (isSecretaryAdminPhone(phone)) {
+    try {
+      await handleSecretaryMessage(phone, textForAi || userContent || '', messageData);
+    } catch (secErr) {
+      console.error('[Bia secretária]', secErr.response?.data || secErr.message);
+      var secFail = 'Não consegui concluir agora. Pode repetir o pedido?';
+      try {
+        await saveMessage(phone, 'assistant', secFail, 'bot');
+        await sendTextMessage(phone, secFail, { phoneNumberId: messageData.phoneNumberId });
+      } catch (secSendErr) {
+        console.error('[Bia secretária] fallback:', secSendErr.message);
+      }
+    }
+    return;
+  }
 
   var ageBlockReason = detectAgeFinancingBlock(userContent);
   if (ageBlockReason) {
