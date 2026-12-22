@@ -262,7 +262,8 @@ function resolvePropertyLoose(raw) {
   var aliases = [
     [1, 'porto novo'], [2, 'itauna'], [2, 'itaúna'], [3, 'bandeirantes'],
     [4, 'laranjal'], [4, 'jussara'], [5, 'apolo'], [6, 'coelho'],
-    [7, 'nova cidade'], [8, 'marica'], [8, 'maricá'],
+    [7, 'nova cidade'], [7, 'alcio souto'], [7, 'alcio'], [7, 'alcossolto'], [7, 'alcosolto'],
+    [8, 'marica'], [8, 'maricá'],
   ];
   var i;
   for (i = 0; i < aliases.length; i++) {
@@ -570,7 +571,27 @@ async function executeExtraTool(name, input, context) {
   return null;
 }
 
+async function tryDirectDocumentSend(context, text) {
+  var raw = String(text || '');
+  var t = raw.toLowerCase();
+  if (!/(onus|ônus|onu|certid|rgi|laudo|iptu)/i.test(t)) return null;
+  if (!/(envi|mand|arquivo|pdf|certid|onus|ônus|onu|laudo|iptu)/i.test(t)) return null;
+  var pid = resolvePropertyLoose(t);
+  if (!pid && /nova cidade|alcio|alço/.test(t)) pid = 7;
+  if (!pid && /bandeirantes|lopes da cruz/.test(t)) pid = 3;
+  var unitMatch = t.match(/(?:apto|apartamento|unidade|casa|cs)\s*0*(\d{1,3})/i) || t.match(/\b(\d{3})\b/);
+  if (!pid || !unitMatch) return null;
+  var tipo = kindWanted(t);
+  var result = await enviarDocumentos(admin.firestore(), context, {
+    empreendimento: String(pid),
+    unidade: unitMatch[0],
+    tipo: tipo,
+  });
+  return result;
+}
+
 module.exports = {
   EXTRA_TOOLS: EXTRA_TOOLS,
   executeExtraTool: executeExtraTool,
+  tryDirectDocumentSend: tryDirectDocumentSend,
 };

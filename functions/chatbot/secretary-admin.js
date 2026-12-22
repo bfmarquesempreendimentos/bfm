@@ -299,6 +299,20 @@ function dedupeHistory(history, textForAi) {
 }
 
 async function handleSecretaryMessage(phone, textForAi, messageData) {
+  try {
+    var direct = await ops.tryDirectDocumentSend({
+      from: phone,
+      phoneNumberId: messageData.phoneNumberId,
+    }, textForAi);
+    if (direct) {
+      var directMsg = String(direct);
+      await saveMessage(phone, 'assistant', directMsg, 'bot');
+      await sendTextMessage(phone, directMsg, { phoneNumberId: messageData.phoneNumberId });
+      return;
+    }
+  } catch (directErr) {
+    console.error('[Bia secretária] documento:', directErr.message);
+  }
   var history = await getConversationHistory(phone, 20);
   var messages = dedupeHistory(history, textForAi);
   var client = getClient();
