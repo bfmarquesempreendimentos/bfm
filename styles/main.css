@@ -2977,9 +2977,11 @@ body {
 }
 
 .engineering-days-left {
+    display: block;
+    margin-top: 2px;
     font-size: 0.8rem;
-    color: #5d6d7e;
-    font-weight: 500;
+    color: #1f4e79;
+    font-weight: 600;
 }
 
 .engineering-unit {

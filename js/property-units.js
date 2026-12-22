@@ -459,7 +459,7 @@ function engineeringItemsHtml(propertyId, units) {
             '<span class="engineering-unit">' + String(u.code) + reservedTag + '</span>' +
             '<span class="engineering-value">' + shown + '</span>' +
             '</div>' +
-            (daysLabel ? '<span class="engineering-days-left">' + daysLabel + '</span>' : '') +
+            (daysLabel ? '<span class="engineering-days-left">Validade do laudo: ' + daysLabel + '</span>' : '') +
             '</div>';
     });
     return html;

@@ -81,26 +81,26 @@
     function fetchValidEngineering() {
         if (_valid && Date.now() - _at < CACHE_MS) return Promise.resolve(_valid);
 
-        return tryFetchSnapshot(snapshotUrls())
-            .then(function(snapshot) {
+        // Função ao vivo primeiro: o Storage pode falhar no navegador (CORS) e o JSON
+        // estático do GitHub Pages fica velho — aí laudo vencido continuaria na vitrine.
+        return fetchFromCloudFunction().then(function(live) {
+            if (live) return applyEngineeringPayload(live);
+            return tryFetchSnapshot(snapshotUrls()).then(function(snapshot) {
                 if (snapshot) return applyEngineeringPayload(snapshot);
-                return fetchFromCloudFunction().then(function(data) {
-                    if (data) return applyEngineeringPayload(data);
-                    _valid = _valid || {};
-                    _prices = _prices || {};
-                    _at = Date.now();
-                    return _valid;
-                });
-            })
-            .catch(function() {
-                return fetchFromCloudFunction().then(function(data) {
-                    if (data) return applyEngineeringPayload(data);
-                    _valid = _valid || {};
-                    _prices = _prices || {};
-                    _at = Date.now();
-                    return _valid;
-                });
+                _valid = _valid || {};
+                _prices = _prices || {};
+                _at = Date.now();
+                return _valid;
             });
+        }).catch(function() {
+            return tryFetchSnapshot(snapshotUrls()).then(function(snapshot) {
+                if (snapshot) return applyEngineeringPayload(snapshot);
+                _valid = _valid || {};
+                _prices = _prices || {};
+                _at = Date.now();
+                return _valid;
+            });
+        });
     }
 
     function normAlnum(s) {
