@@ -38,11 +38,36 @@ function propertyLabel(r) {
   return 'Empreendimento ' + ((r && r.propertyId) || '');
 }
 
-function lookupMatricula(r) {
+function normUnitKey(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function lookupMatricula(r, fichaMap) {
+  var pid = String(r.propertyId || '');
+  var key = pid + '|' + normUnitKey(r.unitCode);
+  if (fichaMap && fichaMap[key]) return fichaMap[key];
   var raw = propertyUnitsCatalog[String(r.propertyId)] || propertyUnitsCatalog[r.propertyId];
   var map = raw && raw.matriculas ? raw.matriculas : {};
-  if (r.unitCode && map[r.unitCode]) return map[r.unitCode];
+  if (r.unitCode && map[r.unitCode]) return String(map[r.unitCode]);
+  var target = normUnitKey(r.unitCode);
+  var keys = Object.keys(map);
+  var i;
+  for (i = 0; i < keys.length; i++) {
+    if (normUnitKey(keys[i]) === target && map[keys[i]]) return String(map[keys[i]]);
+  }
   return '';
+}
+
+async function loadMatriculaIndex() {
+  var snap = await admin.firestore().collection('unit_engineering').limit(2000).get();
+  var map = {};
+  snap.forEach(function(doc) {
+    var d = doc.data() || {};
+    var mat = String(d.matricula || '').trim();
+    if (!mat) return;
+    map[String(d.propertyId) + '|' + normUnitKey(d.unitCode)] = mat;
+  });
+  return map;
 }
 
 function clientName(r) {
@@ -110,7 +135,7 @@ function findGroup(groups, query) {
   return hits;
 }
 
-async function buildWorkbookBuffer(group, engineeringMap) {
+async function buildWorkbookBuffer(group, engineeringMap, matriculaMap) {
   var wb = new ExcelJS.Workbook();
   wb.creator = 'B F Marques';
   var sheet = wb.addWorksheet('Reservas', { views: [{ showGridLines: false }] });
@@ -159,7 +184,7 @@ async function buildWorkbookBuffer(group, engineeringMap) {
     var values = [
       propertyLabel(r),
       r.unitCode || '',
-      lookupMatricula(r),
+      lookupMatricula(r, matriculaMap),
       engVal != null && engVal !== '' ? 'Sim' : (report.engineeringValid || 'A confirmar'),
       engVal != null && engVal !== '' ? Number(engVal) : '',
       clientName(r),
@@ -250,12 +275,13 @@ async function sendReservationReportsToAdmin(adminPhone, query, phoneNumberId) {
   }
 
   var engineeringMap = await unitEngineering.loadValidEngineeringMap(admin.firestore());
+  var matriculaMap = await loadMatriculaIndex();
   var today = new Date().toISOString().slice(0, 10);
   var sentNames = [];
   var i;
   for (i = 0; i < selected.length; i++) {
     var g = selected[i];
-    var buf = await buildWorkbookBuffer(g, engineeringMap);
+    var buf = await buildWorkbookBuffer(g, engineeringMap, matriculaMap);
     var filename = 'Reservas_' + slugName(g.name) + '_' + today + '.xlsx';
     await sendWorkbookToPhone(adminPhone, buf, filename, phoneNumberId);
     sentNames.push(g.name + ' (' + g.reservations.length + ')');

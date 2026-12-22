@@ -12,6 +12,7 @@
     var _excludedCount = 0;
     var _logoCache = null;
     var _pendingImport = [];
+    var _matriculaFichas = {};
 
     function esc(t) {
         if (typeof escapeHtml === 'function') return escapeHtml(t);
@@ -120,9 +121,20 @@
     }
 
     function lookupMatricula(r) {
+        var key = String(r.propertyId || '') + '|' + normAlnum(r.unitCode);
+        if (_matriculaFichas[key]) return _matriculaFichas[key];
         var raw = (typeof getPropertyUnitsRaw === 'function') ? getPropertyUnitsRaw(r.propertyId) : null;
         if (!raw || !raw.matriculas) return '';
         return lookupMapValue(raw.matriculas, r.unitCode);
+    }
+
+    function rememberMatriculasFromFichas(rows) {
+        _matriculaFichas = {};
+        (rows || []).forEach(function(row) {
+            var mat = String((row && row.matricula) || '').trim();
+            if (!mat) return;
+            _matriculaFichas[String(row.propertyId || '') + '|' + normAlnum(row.unitCode)] = mat;
+        });
     }
 
     function lookupEngineeringValue(r) {
@@ -565,10 +577,12 @@
         tbody.innerHTML = '<tr><td colspan="5">Carregando reservas...</td></tr>';
         Promise.all([
             adminPostJson('/adminReservationsMutate', { action: 'list' }),
-            typeof getBrokersFromAPI === 'function' ? getBrokersFromAPI(false) : Promise.resolve([])
+            typeof getBrokersFromAPI === 'function' ? getBrokersFromAPI(false) : Promise.resolve([]),
+            adminPostJson('/adminUnitEngineering', { action: 'list' }).catch(function() { return { rows: [] }; })
         ]).then(function(results) {
             var rows = (results[0] && results[0].reservations) ? results[0].reservations : [];
             var brokers = Array.isArray(results[1]) ? results[1] : [];
+            rememberMatriculasFromFichas((results[2] && results[2].rows) || []);
             var built = buildGroups(rows, brokers);
             _groups = built.groups;
             _linked = built.linked;

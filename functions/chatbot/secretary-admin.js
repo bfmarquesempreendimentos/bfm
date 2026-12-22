@@ -15,6 +15,7 @@ var { properties } = require('./property-data');
 var { resolveSaleSlot } = require('../sale-unit-validation');
 var reservationsHandlers = require('../reservations-handlers');
 var reports = require('./broker-reservation-xlsx');
+var ops = require('./secretary-ops');
 
 /** Único WhatsApp autorizado a usar a Bia como secretária operacional. */
 var SECRETARY_ADMIN_PHONE = '5521995557010';
@@ -36,15 +37,20 @@ function getClient() {
 var SECRETARY_PROMPT = `Você é a *Bia*, secretária operacional do administrador geral da B F Marques.
 Fale só com este administrador, em português, de forma objetiva.
 
-Você PODE:
-- listar reservas ativas por corretor
-- gerar e enviar a planilha de reservas por corretor (o arquivo vai para ESTE WhatsApp)
+Você PODE, por ordem do administrador:
+- resumo da operação e financeiro
+- listar reservas, corretores, boletos, reparos, aluguéis e radar jurídico
+- ficha da unidade (matrícula, IPTU, engenharia)
+- gerar e enviar a planilha de reservas (o arquivo vai para ESTE WhatsApp; a coluna Matrícula vem da ficha)
 - consultar estoque e unidade
-- preparar e concluir reserva de uma unidade
+- preparar e concluir reserva
+- aprovar, rejeitar, liberar, prorrogar ou marcar reserva como assinada
+
+O que exige arquivo, senha, exclusão em massa ou disparo de campanha continua no painel. Diga isso se pedirem.
 
 Regras:
 1. Nunca invente status de unidade. Use as ferramentas.
-2. Antes de gravar reserva: colete empreendimento, unidade, nome do cliente e corretor (ou "a definir"). Mostre o resumo e só chame confirmar_reserva depois que o administrador disser claramente sim/confirma/pode reservar.
+2. Antes de gravar ou alterar reserva: mostre o resumo e só confirme depois que o administrador disser claramente sim.
 3. Se faltar dado, peça. Não conclua no escuro.
 4. Relatório: se ele pedir "o relatório" ou "planilha", pergunte de qual corretor, ou se quer todos. Depois use enviar_relatorio_reservas. O arquivo chega neste WhatsApp.
 5. Não atenda como vendedora MCMV nesta conversa. Não peça renda.
@@ -113,12 +119,13 @@ var SECRETARY_TOOLS = [
     description: 'Grava a reserva do rascunho. Só use depois de confirmação explícita do administrador.',
     input_schema: { type: 'object', properties: {} },
   },
+].concat(ops.EXTRA_TOOLS).concat([
   {
     name: 'cancelar_rascunho',
     description: 'Descarta o rascunho de reserva.',
     input_schema: { type: 'object', properties: {} },
   },
-];
+]);
 
 function resolvePropertyId(raw) {
   var s = String(raw || '').trim();
@@ -166,6 +173,9 @@ async function executeSecretaryTool(name, input, context) {
   }
   input = input || {};
   var db = admin.firestore();
+
+  var extra = await ops.executeExtraTool(name, input, context);
+  if (extra != null) return extra;
 
   if (name === 'listar_reservas_corretores') {
     var listed = await reports.listReservationGroups();
@@ -230,7 +240,7 @@ async function executeSecretaryTool(name, input, context) {
     }
     var lead = await getLeadByPhone(context.from);
     var draftNow = lead && lead.secretaryDraft;
-    if (!draftNow || !draftNow.propertyId || !draftNow.unitCode || !draftNow.clientName) {
+    if (!draftNow || draftNow.type === 'reserva_acao' || !draftNow.propertyId || !draftNow.unitCode || !draftNow.clientName) {
       return 'Não há rascunho completo. Use preparar_reserva antes.';
     }
     var created = await reservationsHandlers.adminCreateReservationInternal(db, {
@@ -297,7 +307,7 @@ async function handleSecretaryMessage(phone, textForAi, messageData) {
 
   var finalText = '';
   var iterations = 0;
-  while (response.stop_reason === 'tool_use' && iterations < 6) {
+  while (response.stop_reason === 'tool_use' && iterations < 8) {
     iterations++;
     var toolBlocks = response.content.filter(function(b) { return b.type === 'tool_use'; });
     var textBlocks = response.content.filter(function(b) { return b.type === 'text'; });

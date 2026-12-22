@@ -60,7 +60,7 @@
     function adminEnsureReportsModule() {
         return adminEnsureDashboardCharts()
             .then(function() { return adminLoadScriptOnce('js/admin-reports.js?v=5'); })
-            .then(function() { return adminLoadScriptOnce('js/admin-broker-reservations-report.js?v=5'); })
+            .then(function() { return adminLoadScriptOnce('js/admin-broker-reservations-report.js?v=6'); })
             .then(function() { return adminLoadScriptOnce('js/admin-unit-engineering.js?v=30'); });
     }
 
