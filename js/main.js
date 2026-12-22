@@ -573,6 +573,24 @@ function scheduleOpenPropertyFromUrl() {
     attempt();
 }
 
+function propertyAvailableCount(property) {
+    if (!property) return 0;
+    if (typeof getEnterpriseInventorySummary === 'function') {
+        var summary = getEnterpriseInventorySummary(property.id);
+        if (summary) return summary.disponivel || 0;
+    }
+    return String(property.status || '').toLowerCase() === 'disponivel' ? 1 : 0;
+}
+
+/** Empreendimentos sem unidade disponível ficam no fim da grade. */
+function sortPropertiesSoldOutLast(list) {
+    return (list || []).slice().sort(function(a, b) {
+        var aZero = propertyAvailableCount(a) === 0 ? 1 : 0;
+        var bZero = propertyAvailableCount(b) === 0 ? 1 : 0;
+        return aZero - bZero;
+    });
+}
+
 function getVisibleProperties(list) {
     return (list || []).filter(function(property) {
         if (property.hideFromSite) return false;
@@ -693,7 +711,7 @@ function displayProperties(propertiesToShow) {
     if (!grid) return;
     
     grid.innerHTML = '';
-    var visibleProperties = getVisibleProperties(propertiesToShow);
+    var visibleProperties = sortPropertiesSoldOutLast(getVisibleProperties(propertiesToShow));
     
     if (visibleProperties.length === 0) {
         grid.innerHTML = '<div class="no-properties">Nenhum imóvel encontrado com os filtros selecionados.</div>';
@@ -750,12 +768,13 @@ function createPropertyCard(property) {
 
     var invSummary = typeof getEnterpriseInventorySummary === 'function' ? getEnterpriseInventorySummary(property.id) : null;
     var invHtml = '';
-    if (invSummary) {
+    if (invSummary && invSummary.total > 1) {
+        var availLabel = invSummary.disponivel === 1 ? '1 disponível' : (invSummary.disponivel + ' disponíveis');
         invHtml =
             '<div class="property-inventory-hint" aria-label="Inventário de unidades">' +
             '<span class="property-inventory-hint__total">' + invSummary.total + ' unidades</span>' +
             '<span class="property-inventory-hint__sep"> · </span>' +
-            '<span class="property-inventory-hint__avail">' + invSummary.disponivel + ' disponíveis</span>' +
+            '<span class="property-inventory-hint__avail">' + availLabel + '</span>' +
             '</div>';
     }
 
@@ -826,6 +845,9 @@ function getPropertyHighlight(propertyId) {
     const total = data.units.length;
     const remaining = data.units.filter(unit => unit.status === 'disponivel').length;
     const soldPercent = (total - remaining) / total;
+
+    // Imóvel único (uma só unidade) não é “última unidade” de um empreendimento.
+    if (total <= 1) return null;
     
     if (remaining === 1) {
         return { text: 'Última unidade', className: 'highlight-last' };
