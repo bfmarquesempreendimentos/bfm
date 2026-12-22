@@ -5,6 +5,9 @@ var { applyUnitStatusOverride } = require('../property-sales-handlers');
 var reservationsHandlers = require('../reservations-handlers');
 var financeHandlers = require('../finance-handlers');
 var { resolveSaleSlot } = require('../sale-unit-validation');
+var propertyUnitsCatalog = require('./property-units-data');
+var { uploadMediaBuffer, sendMediaById } = require('./whatsapp-api');
+var dossierSeed = require('../property-dossier-seed.json');
 
 function isoNow() {
   return new Date().toISOString();
@@ -252,6 +255,210 @@ async function executarAcaoReserva(db, draft) {
   return 'Ação não reconhecida.';
 }
 
+function resolvePropertyLoose(raw) {
+  var s = String(raw || '').trim();
+  if (/^\d+$/.test(s)) return Number(s);
+  var q = s.toLowerCase();
+  var aliases = [
+    [1, 'porto novo'], [2, 'itauna'], [2, 'itaúna'], [3, 'bandeirantes'],
+    [4, 'laranjal'], [4, 'jussara'], [5, 'apolo'], [6, 'coelho'],
+    [7, 'nova cidade'], [8, 'marica'], [8, 'maricá'],
+  ];
+  var i;
+  for (i = 0; i < aliases.length; i++) {
+    if (q.indexOf(aliases[i][1]) >= 0) return aliases[i][0];
+  }
+  return null;
+}
+
+function resolveUnitLoose(propertyId, unidade) {
+  var raw = propertyUnitsCatalog[propertyId] || propertyUnitsCatalog[String(propertyId)];
+  if (!raw || !raw.units) return { error: 'Empreendimento sem unidades.' };
+  if (raw.units.length === 1) return { unitCode: raw.units[0].code };
+  var want = String(unidade || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (!want) return { error: 'Informe a unidade.' };
+  var i;
+  for (i = 0; i < raw.units.length; i++) {
+    var code = raw.units[i].code;
+    var nk = String(code).toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (nk === want || nk.indexOf(want) >= 0 || want.indexOf(nk) >= 0) return { unitCode: code };
+  }
+  return { error: 'Unidade não encontrada. Exemplos: ' + raw.units.slice(0, 6).map(function(u) { return u.code; }).join(', ') };
+}
+
+function seedUnitDocs(propertyId, unitCode) {
+  var props = (dossierSeed && dossierSeed.properties) || {};
+  var p = props[String(propertyId)];
+  if (!p || !p.units) return [];
+  var want = String(unitCode || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  var i;
+  for (i = 0; i < p.units.length; i++) {
+    var u = p.units[i];
+    var code = u.unitCode || u.code || '';
+    if (String(code).toLowerCase().replace(/[^a-z0-9]/g, '') === want) {
+      return Array.isArray(u.documents) ? u.documents : [];
+    }
+  }
+  return [];
+}
+
+async function loadUnitDocs(db, propertyId, unitCode) {
+  var id = dossierId(propertyId, unitCode);
+  var snap = await db.collection('unit_engineering').doc(id).get();
+  var d = snap.exists ? (snap.data() || {}) : {};
+  var docs = Array.isArray(d.archiveDocuments) ? d.archiveDocuments.slice() : [];
+  if (!docs.length) docs = seedUnitDocs(propertyId, unitCode);
+  if (d.rgiPath) {
+    docs.push({ kind: 'onus', label: 'Ônus / RGI', name: d.rgiName || 'onus.pdf', storagePath: d.rgiPath });
+  }
+  if (d.reportPath) {
+    docs.push({ kind: 'laudo', label: 'Laudo atual', name: d.reportName || 'laudo.pdf', storagePath: d.reportPath });
+  }
+  var seen = {};
+  return docs.filter(function(doc) {
+    var p = doc && doc.storagePath;
+    if (!p || seen[p]) return false;
+    seen[p] = 1;
+    return true;
+  });
+}
+
+function kindWanted(tipo) {
+  var t = String(tipo || '').toLowerCase();
+  if (/onus|ônus|onu|rgi|certid/.test(t)) return 'onus';
+  if (/laudo|engenhar/.test(t)) return 'laudo';
+  if (/iptu/.test(t)) return 'iptu';
+  return 'todos';
+}
+
+async function listarDocumentos(db, empreendimento, unidade) {
+  var pid = resolvePropertyLoose(empreendimento);
+  if (!pid) return 'Não reconheci o empreendimento.';
+  var unit = resolveUnitLoose(pid, unidade);
+  if (unit.error) return unit.error;
+  var docs = await loadUnitDocs(db, pid, unit.unitCode);
+  if (!docs.length) return 'Não há PDF arquivado para ' + unit.unitCode + '.';
+  return docs.map(function(d) {
+    return '- ' + (d.label || d.kind || 'documento') + ': ' + (d.name || d.storagePath);
+  }).join('\n');
+}
+
+async function downloadStorage(storagePath) {
+  var buckets = [
+    'site-interativo-b-f-marques.firebasestorage.app',
+    'site-interativo-b-f-marques.appspot.com',
+  ];
+  var i;
+  for (i = 0; i < buckets.length; i++) {
+    try {
+      var file = admin.storage().bucket(buckets[i]).file(storagePath);
+      var exists = await file.exists();
+      if (exists[0]) {
+        var buf = await file.download();
+        return buf[0];
+      }
+    } catch (e) {
+      console.warn('secretary download', buckets[i], e.message);
+    }
+  }
+  return null;
+}
+
+async function enviarDocumentos(db, context, input) {
+  var pid = resolvePropertyLoose(input.empreendimento);
+  if (!pid) return 'Não reconheci o empreendimento.';
+  var tipo = kindWanted(input.tipo);
+  if (!input.unidade) {
+    return 'Diga a unidade. Ex.: ônus do APTO 101 do Bandeirantes.';
+  }
+  var unit = resolveUnitLoose(pid, input.unidade);
+  if (unit.error) return unit.error;
+  var docs = await loadUnitDocs(db, pid, unit.unitCode);
+  var chosen = docs.filter(function(d) {
+    if (tipo === 'todos') return true;
+    var k = String(d.kind || '').toLowerCase();
+    if (tipo === 'onus') return k === 'onus' || k === 'rgi';
+    return k === tipo;
+  });
+  if (!chosen.length) return 'Não achei ' + tipo + ' arquivado para ' + unit.unitCode + '.';
+  if (chosen.length > 4) chosen = chosen.slice(0, 4);
+  var sent = [];
+  var i;
+  for (i = 0; i < chosen.length; i++) {
+    var doc = chosen[i];
+    var buf = await downloadStorage(doc.storagePath);
+    if (!buf || !buf.length) {
+      sent.push((doc.name || doc.storagePath) + ' (arquivo não encontrado no armazenamento)');
+      continue;
+    }
+    if (buf.length > 15 * 1024 * 1024) {
+      sent.push((doc.name || 'arquivo') + ' (maior que 15 MB)');
+      continue;
+    }
+    var filename = String(doc.name || 'documento.pdf').replace(/[^\w.\-]+/g, '_');
+    if (filename.indexOf('.') < 0) filename += '.pdf';
+    var up = await uploadMediaBuffer(buf, 'application/pdf', filename, { phoneNumberId: context.phoneNumberId });
+    await sendMediaById(context.from, 'document', up.id, {
+      filename: filename,
+      caption: (doc.label || 'Documento') + ' · ' + unit.unitCode,
+      phoneNumberId: context.phoneNumberId,
+    });
+    sent.push(filename);
+  }
+  return 'Enviei: ' + sent.join(', ');
+}
+
+async function unidadesDisponiveis(empreendimento) {
+  var ids = [];
+  if (empreendimento) {
+    var one = resolvePropertyLoose(empreendimento);
+    if (!one) return 'Não reconheci o empreendimento.';
+    ids = [one];
+  } else {
+    ids = [2, 3, 4, 5, 6, 7, 8];
+  }
+  var { getMergedPropertyUnits } = require('./property-inventory');
+  var lines = [];
+  var i;
+  for (i = 0; i < ids.length; i++) {
+    var data = await getMergedPropertyUnits(ids[i]);
+    if (!data) continue;
+    var free = data.units.filter(function(u) { return String(u.status || '') === 'disponivel'; });
+    lines.push(data.name + ': ' + (free.length ? free.map(function(u) { return u.code; }).join(', ') : 'nenhuma disponível'));
+  }
+  return lines.join('\n') || 'Sem inventário.';
+}
+
+async function laudosVencendo(db) {
+  var snap = await db.collection('unit_engineering').limit(2000).get();
+  var today = new Date();
+  var rows = [];
+  snap.forEach(function(doc) {
+    var d = doc.data() || {};
+    if (!d.expiresAt) return;
+    var exp = new Date(d.expiresAt + 'T12:00:00');
+    var days = Math.round((exp - today) / 86400000);
+    if (days > 45) return;
+    rows.push({ days: days, line: '- ' + d.propertyId + ' · ' + (d.unitCode || '') + ' · ' + d.expiresAt + ' · ' + (days < 0 ? 'vencido' : days + ' dia(s)') });
+  });
+  rows.sort(function(a, b) { return a.days - b.days; });
+  return rows.length ? rows.slice(0, 25).map(function(r) { return r.line; }).join('\n') : 'Nenhum laudo vencido ou vencendo em 45 dias.';
+}
+
+async function vendasRecentes(db) {
+  var snap = await db.collection('propertySales').limit(200).get();
+  var rows = [];
+  snap.forEach(function(doc) {
+    var d = doc.data() || {};
+    rows.push(d);
+  });
+  rows.sort(function(a, b) { return String(b.saleDate || b.createdAt || '').localeCompare(String(a.saleDate || a.createdAt || '')); });
+  if (!rows.length) return 'Nenhuma venda registrada.';
+  return rows.slice(0, 12).map(function(d) {
+    return '- ' + (d.propertyTitle || d.propertyId || '') + ' · ' + (d.unitCode || '') + ' · ' + (d.clientName || '') + ' · ' + (d.saleDate || '');
+  }).join('\n');
+}
+
 var EXTRA_TOOLS = [
   { name: 'resumo_operacao', description: 'Resumo de reservas, reparos, boletos e financeiro.', input_schema: { type: 'object', properties: {} } },
   { name: 'listar_reservas', description: 'Lista reservas. filtro: active, pending, signed ou todas.', input_schema: { type: 'object', properties: { filtro: { type: 'string' } } } },
@@ -277,6 +484,34 @@ var EXTRA_TOOLS = [
     },
   },
   { name: 'confirmar_acao', description: 'Executa a ação de reserva preparada, só depois do sim do administrador.', input_schema: { type: 'object', properties: {} } },
+  {
+    name: 'listar_documentos_unidade',
+    description: 'Lista PDFs da ficha: ônus/RGI, laudo, IPTU e outros.',
+    input_schema: {
+      type: 'object',
+      properties: {
+        empreendimento: { type: 'string', description: 'ID ou nome' },
+        unidade: { type: 'string' },
+      },
+      required: ['empreendimento', 'unidade'],
+    },
+  },
+  {
+    name: 'enviar_documento_unidade',
+    description: 'Envia ao WhatsApp do administrador um PDF já arquivado. tipo: onus (certidão de ônus/RGI), laudo, iptu, ou todos. Ônus NÃO é ONU.',
+    input_schema: {
+      type: 'object',
+      properties: {
+        empreendimento: { type: 'string' },
+        unidade: { type: 'string', description: 'Unidade, ou vazio para listar o que existe no prédio' },
+        tipo: { type: 'string', description: 'onus, laudo, iptu ou todos' },
+      },
+      required: ['empreendimento', 'tipo'],
+    },
+  },
+  { name: 'unidades_disponiveis', description: 'Lista unidades disponíveis para venda, por empreendimento ou todas.', input_schema: { type: 'object', properties: { empreendimento: { type: 'string' } } } },
+  { name: 'laudos_vencendo', description: 'Laudos vencidos ou que vencem em até 45 dias.', input_schema: { type: 'object', properties: {} } },
+  { name: 'vendas_recentes', description: 'Últimas vendas registradas.', input_schema: { type: 'object', properties: {} } },
 ];
 
 async function executeExtraTool(name, input, context) {
@@ -310,6 +545,16 @@ async function executeExtraTool(name, input, context) {
     await db.collection('chatbot_leads').doc(context.from).set({ secretaryDraft: draft, updatedAt: isoNow() }, { merge: true });
     return 'Rascunho: ' + draft.label + '. Ainda NÃO executei. Peça confirmação (sim).';
   }
+
+  if (name === 'listar_documentos_unidade') {
+    return listarDocumentos(db, input.empreendimento, input.unidade);
+  }
+  if (name === 'enviar_documento_unidade') {
+    return enviarDocumentos(db, context, input);
+  }
+  if (name === 'unidades_disponiveis') return unidadesDisponiveis(input.empreendimento);
+  if (name === 'laudos_vencendo') return laudosVencendo(db);
+  if (name === 'vendas_recentes') return vendasRecentes(db);
 
   if (name === 'confirmar_acao') {
     if (!/\b(sim|confirmo|confirma|pode|fechado)\b/i.test(String(context.userText || ''))) {
