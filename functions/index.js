@@ -44,6 +44,7 @@ const financeHandlers = require('./finance-handlers');
 const { roleHasPermission } = require('./admin-accounts');
 const fcmPush = require('./fcm-push');
 const brokerCampaignContent = require('./chatbot/broker-campaign-content');
+const brokerHolidayGreeting = require('./chatbot/broker-holiday-greeting');
 const { verifyAdminFromBody, verifyAdminFromReq } = require('./admin-accounts');
 const { verifyAdminAuth, extractIdToken } = require('./admin-auth');
 const { hashPassword, isPasswordHashed, passwordFieldsForStorage } = require('./broker-password');
@@ -3726,6 +3727,47 @@ exports.brokerCampaignScheduler = functions
   .pubsub.schedule('every 15 minutes')
   .timeZone('America/Sao_Paulo')
   .onRun(brokerCampaignSchedulerTick);
+
+async function brokerHolidayGreetingTick() {
+  const db = admin.firestore();
+  const due = brokerHolidayGreeting.greetingDue(new Date());
+  if (!due) return null;
+  const config = await getBrokerCampaignConfig(db);
+  const wabaSync = await getOrResolveWabaId(db);
+  const phoneNumberId = (wabaSync && (wabaSync.campaignPhoneNumberId || wabaSync.phoneNumberId)) ||
+    process.env.WHATSAPP_PHONE_NUMBER_ID || '';
+  const result = await brokerHolidayGreeting.runHolidayGreetingSend({
+    db: db,
+    now: new Date(),
+    phoneNumberId: phoneNumberId,
+    templateName: config.templateName || 'campanha_corretor_msg',
+    languages: [config.templateLanguageResolved, config.templateLanguage, 'pt_BR'],
+    listTargets: function() { return listBrokerCampaignTargets(db, {}); },
+    normalizePhone: normalizeBrazilWhatsApp,
+    hasSession: function(phone) { return brokerHasWhatsAppSessionWindow(db, phone); },
+    sendTextMessage: sendTextMessage,
+    sendTemplateMessage: sendTemplateMessage,
+  });
+  console.log('brokerHolidayGreetingScheduler:', JSON.stringify({
+    key: result && result.key,
+    sent: result && result.sent,
+    errors: result && result.errors,
+    skipped: result && result.skipped,
+    status: result && result.status,
+    reason: result && result.reason,
+  }));
+  return result;
+}
+
+exports.brokerHolidayGreetingScheduler = functions
+  .runWith({
+    secrets: ['WHATSAPP_TOKEN', 'WHATSAPP_PHONE_NUMBER_ID'],
+    timeoutSeconds: 540,
+    memory: '512MB',
+  })
+  .pubsub.schedule('every 15 minutes')
+  .timeZone('America/Sao_Paulo')
+  .onRun(brokerHolidayGreetingTick);
 
 exports.brokerCampaignConfig = functions.https.onRequest(async (req, res) => {
   allowCors(res);
