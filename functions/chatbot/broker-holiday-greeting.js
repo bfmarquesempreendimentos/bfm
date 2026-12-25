@@ -18,10 +18,10 @@ const GREETINGS = {
 
 function firstName(broker) {
   var raw = String((broker && broker.name) || '').trim();
-  if (!raw || raw.indexOf('@') >= 0) return 'corretor(a)';
+  if (!raw || raw.indexOf('@') >= 0) return 'corretor';
   var token = raw.split(/\s+/)[0] || '';
   token = token.replace(/[^A-Za-zÀ-ÿ'-]/g, '');
-  if (!token) return 'corretor(a)';
+  if (!token) return 'corretor';
   return token.charAt(0).toUpperCase() + token.slice(1).toLowerCase();
 }
 
@@ -38,6 +38,38 @@ function buildChristmasMessage(broker) {
     'Com carinho,\n' +
     'B F Marques Empreendimentos'
   );
+}
+
+/** A Meta rejeita quebra de linha e acento na variável do template (erro 132018). */
+function templateBodyForMeta(text) {
+  var map = {
+    'á': 'a', 'à': 'a', 'ã': 'a', 'â': 'a', 'ä': 'a',
+    'é': 'e', 'è': 'e', 'ê': 'e', 'ë': 'e',
+    'í': 'i', 'ì': 'i', 'î': 'i', 'ï': 'i',
+    'ó': 'o', 'ò': 'o', 'õ': 'o', 'ô': 'o', 'ö': 'o',
+    'ú': 'u', 'ù': 'u', 'û': 'u', 'ü': 'u',
+    'ç': 'c', 'ñ': 'n',
+    'Á': 'A', 'À': 'A', 'Ã': 'A', 'Â': 'A',
+    'É': 'E', 'Ê': 'E', 'Í': 'I', 'Ó': 'O', 'Õ': 'O', 'Ô': 'O',
+    'Ú': 'U', 'Ç': 'C',
+  };
+  var s = String(text || '');
+  var out = '';
+  var i;
+  for (i = 0; i < s.length; i++) {
+    out += map[s.charAt(i)] != null ? map[s.charAt(i)] : s.charAt(i);
+  }
+  out = out.split(/\n+/).map(function(line) {
+    return line.replace(/\s+/g, ' ').trim();
+  }).filter(Boolean).map(function(line) {
+    if (/[.!?,:;]$/.test(line)) return line;
+    return line + '.';
+  }).join(' ');
+  out = out.replace(/[()]/g, '');
+  out = sanitizeWhatsAppTemplateParam(out);
+  out = out.replace(/\s+/g, ' ').trim();
+  if (out.length > 1024) out = out.substring(0, 1021) + '...';
+  return out;
 }
 
 function buildNewYearMessage(broker) {
@@ -106,7 +138,7 @@ async function sendOneGreeting(opts) {
     }
   }
 
-  var body = sanitizeWhatsAppTemplateParam(text);
+  var body = templateBodyForMeta(text);
   var langs = [];
   var seenLang = {};
   (opts.languages || ['pt_BR']).forEach(function(code) {
@@ -233,6 +265,7 @@ module.exports = {
   firstName: firstName,
   buildChristmasMessage: buildChristmasMessage,
   buildNewYearMessage: buildNewYearMessage,
+  templateBodyForMeta: templateBodyForMeta,
   greetingDue: greetingDue,
   runHolidayGreetingSend: runHolidayGreetingSend,
 };
